@@ -1,0 +1,8 @@
+{
+  "name": "perennial",
+  "accent": { "light": "#be123c", "dark": "#fb7f91" },
+  "mark": {
+    "light": { "shared": "#6E59A5", "fresh": "#be123c" },
+    "dark": { "shared": "#9B87F5", "fresh": "#fb7f91" }
+  }
+}
