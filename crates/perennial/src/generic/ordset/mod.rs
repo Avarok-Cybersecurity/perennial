@@ -2,6 +2,8 @@
 
 mod iter;
 mod ops;
+#[cfg(feature = "pool")]
+mod pool;
 mod traits;
 
 use core::borrow::Borrow;

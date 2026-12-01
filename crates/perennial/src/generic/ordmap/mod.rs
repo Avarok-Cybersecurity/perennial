@@ -17,6 +17,8 @@ mod lookup;
 mod mutate;
 mod node;
 mod persistent;
+#[cfg(feature = "pool")]
+mod pool;
 mod remove;
 mod seek;
 mod traits;
@@ -36,21 +38,21 @@ pub(crate) use node::second;
 /// kind `P` that shares its nodes.
 pub struct GenericOrdMap<K, V, P: SharedPointerKind> {
     root: Option<NodePtr<K, V, P>>,
+    #[cfg(feature = "pool")]
+    pool: crate::feature::pool::OrdMapPool<K, V>,
 }
 
 impl<K, V, P: SharedPointerKind> GenericOrdMap<K, V, P> {
     /// Makes an empty map. O(1); allocates nothing.
     #[must_use]
     pub fn new() -> Self {
-        GenericOrdMap { root: None }
+        Self::from_root(None)
     }
 
     /// Makes a map holding one entry.
     #[must_use]
     pub fn unit(key: K, value: V) -> Self {
-        GenericOrdMap {
-            root: Some(P::new(Node::Leaf(alloc::vec![(key, value)]))),
-        }
+        Self::from_root(Some(P::new(Node::Leaf(alloc::vec![(key, value)]))))
     }
 
     /// True when the map has no entries. O(1).
@@ -82,7 +84,11 @@ impl<K, V, P: SharedPointerKind> GenericOrdMap<K, V, P> {
     }
 
     fn from_root(root: Option<NodePtr<K, V, P>>) -> Self {
-        GenericOrdMap { root }
+        GenericOrdMap {
+            root,
+            #[cfg(feature = "pool")]
+            pool: Default::default(),
+        }
     }
 
     pub(crate) fn root_node(&self) -> Option<&Node<K, V, P>> {
@@ -95,6 +101,8 @@ impl<K, V, P: SharedPointerKind> Clone for GenericOrdMap<K, V, P> {
     fn clone(&self) -> Self {
         GenericOrdMap {
             root: self.root.clone(),
+            #[cfg(feature = "pool")]
+            pool: self.pool.clone(),
         }
     }
 }

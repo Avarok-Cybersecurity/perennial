@@ -38,6 +38,8 @@ imbl = "=7.0.2"
 im = { version = "=15.1.0", features = ["serde"] }
 im-rc = "=15.1.0"
 serde_json = "1"
+# The vector tests check the tree after every operation with the `debug` feature's checker.
+perennial = { path = ".", features = ["debug"] }
 
 [package.metadata.docs.rs]
 all-features = true

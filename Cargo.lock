@@ -312,6 +312,7 @@ dependencies = [
  "im",
  "im-rc",
  "imbl",
+ "perennial",
  "proptest",
  "quickcheck",
  "rayon",
@@ -325,6 +326,8 @@ version = "0.1.0"
 dependencies = [
  "im-rc",
  "perennial",
+ "proptest",
+ "serde_json",
 ]
 
 [[package]]

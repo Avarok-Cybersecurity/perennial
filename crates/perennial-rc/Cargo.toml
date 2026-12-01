@@ -29,6 +29,9 @@ perennial = { path = "../perennial", version = "=0.1.0", default-features = fals
 
 [dev-dependencies]
 im-rc = "=15.1.0"
+perennial = { path = "../perennial" }
+proptest = "1"
+serde_json = "1"
 
 [package.metadata.docs.rs]
 all-features = true
