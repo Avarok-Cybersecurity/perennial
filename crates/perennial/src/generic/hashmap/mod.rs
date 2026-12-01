@@ -6,6 +6,7 @@
 
 mod algebra;
 mod bitmap;
+mod children;
 mod convert;
 mod digest;
 mod drain;

@@ -48,8 +48,7 @@ impl<A: HashItem + Clone, P: SharedPointerKind> Branch<A, P> {
         if self.nodemap & bit == 0 {
             return None;
         }
-        let at = rank(self.nodemap, bit);
-        let (removed, lift) = match &mut self.children[at] {
+        let (removed, lift) = match self.child_mut(bit) {
             Child::Branch(b) => {
                 let child = P::make_mut(b);
                 let removed = child.remove(hash, shift + BITS, key)?;
@@ -75,10 +74,9 @@ impl<A: HashItem + Clone, P: SharedPointerKind> Branch<A, P> {
         };
         match lift {
             None => {}
-            Some(Lift::Bucket(bucket)) => self.children[at] = bucket,
+            Some(Lift::Bucket(bucket)) => *self.child_mut(bit) = bucket,
             Some(Lift::Item(item)) => {
-                self.children.remove(at);
-                self.nodemap ^= bit;
+                self.take_child(bit);
                 self.put_item(rank(self.datamap, bit), item);
                 self.datamap |= bit;
             }
