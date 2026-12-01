@@ -31,10 +31,11 @@ const machine = {
   os: `${os.type()} ${os.release()} ${os.arch()}`,
   rustc: sh('rustc', ['--version']),
 };
-const cells = sh(bin, ['list'])
+const cells = sh(bin, ['list', sizes.join(',')])
   .split('\n')
   .map((l) => l.split(' '))
-  .filter(([family]) => families.includes(family));
+  .filter(([family]) => families.includes(family))
+  .map(([family, contender, workload, n]) => [family, contender, workload, Number(n)]);
 
 function quiet() {
   const busy = spawnSync('pgrep', ['-f', FOREIGN_BENCH]).status === 0;
@@ -57,7 +58,7 @@ mkdirSync(`${root}bench/results`, { recursive: true });
 const out = `${root}bench/results/${stamp}-${host}.jsonl`;
 const plan = [];
 for (let rep = 1; rep <= reps; rep++) {
-  plan.push(...shuffle(cells.flatMap((c) => sizes.map((n) => [...c, n, rep]))));
+  plan.push(...shuffle(cells.map((c) => [...c, rep])));
 }
 let done = 0;
 for (const [family, contender, workload, n, rep] of plan) {

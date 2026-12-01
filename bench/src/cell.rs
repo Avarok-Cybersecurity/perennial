@@ -45,13 +45,22 @@ pub fn version(contender: &str) -> &'static str {
     CONTENDERS.iter().find(|c| c.1 == contender).map_or("unknown", |c| c.2)
 }
 
-fn prepare(family: &str, contender: &str, workload: &str, n: usize) -> Option<Prepare> {
-    use std::collections as sc;
+/// Whether a cell is measured at this size; the exclusions are stated in the README.
+fn measurable(family: &str, contender: &str, workload: &str, n: usize) -> bool {
     // Keeping every version of a std collection alive means one deep copy per version:
     // gigabytes at n = 100,000. Not measured; the README says so.
     if contender == "std" && workload == "clone-mutate" {
-        return None;
+        return false;
     }
+    // The trace deep-copies a std context every 4 steps: hours at n = 1,000,000.
+    if contender == "std" && family == "resolver" && n > 100_000 {
+        return false;
+    }
+    prepare(family, contender, workload, 16).is_some()
+}
+
+fn prepare(family: &str, contender: &str, workload: &str, n: usize) -> Option<Prepare> {
+    use std::collections as sc;
     match (family, contender) {
         ("ordmap", "perennial") => maps::workload::<perennial::OrdMap<u64, u64>>(workload, n),
         ("ordmap", "perennial-rc") => maps::workload::<perennial_rc::OrdMap<u64, u64>>(workload, n),
@@ -88,6 +97,9 @@ fn prepare(family: &str, contender: &str, workload: &str, n: usize) -> Option<Pr
 }
 
 pub fn job(family: &str, contender: &str, workload: &str, n: usize) -> Option<Job> {
+    if !measurable(family, contender, workload, n) {
+        return None;
+    }
     prepare(family, contender, workload, n).map(|prepare| Job {
         prepare,
         family: family.to_owned(),
@@ -95,8 +107,8 @@ pub fn job(family: &str, contender: &str, workload: &str, n: usize) -> Option<Jo
     })
 }
 
-/// Every cell name as "family contender workload", for the driver.
-pub fn all_cells() -> Vec<String> {
+/// Every measurable cell as "family contender workload n", for the driver.
+pub fn all_cells(sizes: &[usize]) -> Vec<String> {
     let mut out = Vec::new();
     for &(family, contender, _) in CONTENDERS {
         let names: &[&str] = match family {
@@ -105,8 +117,10 @@ pub fn all_cells() -> Vec<String> {
             _ => &maps::WORKLOADS,
         };
         for w in names {
-            if prepare(family, contender, w, 16).is_some() {
-                out.push(format!("{family} {contender} {w}"));
+            for &n in sizes {
+                if measurable(family, contender, w, n) {
+                    out.push(format!("{family} {contender} {w} {n}"));
+                }
             }
         }
     }

@@ -56,6 +56,8 @@ pub const WORKLOADS: [&str; 1] = ["backtrack"];
 /// Decisions between snapshots, and snapshots between backtracks.
 const SNAPSHOT_EVERY: usize = 4;
 const BACKTRACK_EVERY: usize = 16;
+/// Snapshots kept at once (oldest dropped first), as a resolver bounds its backtrack depth.
+const MAX_SAVED: usize = 64;
 
 pub fn workload<C: Ctx>(name: &str, n: usize) -> Option<Prepare> {
     if name != "backtrack" {
@@ -69,14 +71,17 @@ pub fn workload<C: Ctx>(name: &str, n: usize) -> Option<Prepare> {
             for (t, &k) in ks[..ks.len() / 11].iter().enumerate() {
                 ctx.push((k, t as u32));
             }
-            let mut saved: Vec<C> = Vec::new();
+            let mut saved: std::collections::VecDeque<C> = std::collections::VecDeque::new();
             let mut hits = 0u64;
             for (step, &k) in ks.iter().enumerate().take(ks.len() * 10 / 11) {
                 if step % SNAPSHOT_EVERY == 0 {
-                    saved.push(ctx.clone());
+                    if saved.len() == MAX_SAVED {
+                        saved.pop_front();
+                    }
+                    saved.push_back(ctx.clone());
                 }
                 if step % BACKTRACK_EVERY == BACKTRACK_EVERY - 1 {
-                    if let Some(old) = saved.pop() {
+                    if let Some(old) = saved.pop_back() {
                         ctx = old;
                     }
                 }
