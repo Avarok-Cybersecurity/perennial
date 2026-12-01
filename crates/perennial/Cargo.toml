@@ -1,0 +1,48 @@
+[package]
+name = "perennial"
+description = "Persistent collections for Rust: HashMap, HashSet, OrdMap, OrdSet and an RRB Vector with O(1) clone and structural sharing. API-compatible with im 15.1 (Arc flavour)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation = "https://docs.rs/perennial"
+readme = "../../README.md"
+keywords = ["persistent", "immutable", "data-structures", "hamt", "rrb"]
+categories = ["data-structures", "no-std"]
+
+[features]
+default = ["std"]
+std = []
+serde = ["dep:serde"]
+proptest = ["dep:proptest", "std"]
+quickcheck = ["dep:quickcheck", "std"]
+arbitrary = ["dep:arbitrary"]
+rayon = ["dep:rayon", "std"]
+debug = []
+pool = []
+refpool = ["pool"]
+
+[dependencies]
+serde = { version = "1", optional = true, default-features = false, features = ["alloc"] }
+proptest = { version = "1", optional = true }
+quickcheck = { version = "1", optional = true, default-features = false }
+arbitrary = { version = "1", optional = true }
+rayon = { version = "1", optional = true }
+
+[dev-dependencies]
+proptest = "1"
+imbl = "=7.0.2"
+im = { version = "=15.1.0", features = ["serde"] }
+im-rc = "=15.1.0"
+serde_json = "1"
+# The vector tests check the tree after every operation with the `debug` feature's checker.
+perennial = { path = ".", features = ["debug"] }
+
+[package.metadata.docs.rs]
+all-features = true
+
+[lints]
+workspace = true

@@ -1,0 +1,95 @@
+# GeoHarness builds, audits, gates and deploys perennial.avarok.net with this file
+# (see .github/workflows/site.yml and https://github.com/Avarok-Cybersecurity/geoharness/blob/main/docs/config.md).
+# It sits at the repository root because the pages are generated from README.md and docs/, and
+# [content] sources may only name files inside the site directory.
+# GeoHarness rejects unknown keys and tables here (config.unknown_key), so the site generator's own
+# settings live in refresh.toml beside this file.
+#
+# Template placeholders: perennial (e.g. vortex), perennial.avarok.net (e.g. vortex.avarok.net), https://perennial.avarok.net
+# (https://perennial.avarok.net, no trailing slash; the manifest's homepage must be the same URL), {{SUMMARY}}.
+
+[site]
+origin = "https://perennial.avarok.net"
+name = "perennial"
+language = "en"
+
+# perennial is written by Thomas Braun and published by Avarok. The person's @id is the one
+# thomaspbraun.com declares (https://thomaspbraun.com/#person), so both sites name one entity.
+# site/build.mjs requires kind = "person" with an organization.
+# sameAs is the one list of the author's profiles: the JSON-LD Person carries it, and the footer's
+# X link (rel="me") is its x.com entry, which site/build.mjs requires.
+[identity]
+kind = "person"
+name = "Thomas Braun"
+url = "https://thomaspbraun.com"
+sameAs = ["https://github.com/tbraun96", "https://x.com/tbraun96"]
+organization = { name = "Avarok", url = "https://avarok.net" }
+
+# An open-source library's documentation is meant to be found, quoted and learned, as on
+# geo.avarok.net and thomaspbraun.com: search, answers and training are all allowed.
+[contentSignal]
+search = true
+aiInput = true
+aiTrain = true
+
+[[bots]]
+group = "search"
+tokens = ["Googlebot", "Bingbot", "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot"]
+allow = ["/"]
+
+[[bots]]
+group = "user"
+tokens = ["ChatGPT-User", "Claude-User", "Perplexity-User"]
+allow = ["/"]
+
+[[bots]]
+group = "training"
+tokens = ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "CCBot"]
+allow = ["/"]
+
+[[bots]]
+group = "other"
+tokens = ["*"]
+allow = ["/"]
+
+# site/dist is gitignored, so each page is dated by the markdown it is generated from. site/build.mjs
+# reads this table too: it fails when a page has no entry, and prints the same date on the page.
+# One route per markdown file: README.md is "/", docs/X.md is "/docs/x/" (lower case), for every
+# directory in refresh.toml docsDirs. "/docs/" lists every docs directory's files.
+[content]
+mainSelector = "main"
+
+[content.sources]
+"/" = ["README.md"]
+"/docs/" = ["docs/*.md", "docs/design/*.md", "docs/compat/*.md"]
+"/docs/design/" = ["docs/DESIGN.md"]
+"/docs/compat/" = ["docs/COMPAT.md"]
+"/docs/design/01-interface/" = ["docs/design/01-interface.md"]
+"/docs/design/02-architecture/" = ["docs/design/02-architecture.md"]
+"/docs/design/03-speed/" = ["docs/design/03-speed.md"]
+"/docs/design/04-safety/" = ["docs/design/04-safety.md"]
+"/docs/design/05-proof/" = ["docs/design/05-proof.md"]
+"/docs/design/06-bench/" = ["docs/design/06-bench.md"]
+"/docs/compat/vector/" = ["docs/compat/vector.md"]
+"/docs/compat/hashmap/" = ["docs/compat/hashmap.md"]
+"/docs/compat/hashset/" = ["docs/compat/hashset.md"]
+"/docs/compat/ordmap/" = ["docs/compat/ordmap.md"]
+"/docs/compat/ordset/" = ["docs/compat/ordset.md"]
+"/docs/compat/crate/" = ["docs/compat/crate.md"]
+"/docs/compat/features/" = ["docs/compat/features.md"]
+
+# Cloudflare injects the Web Analytics beacon on avarok.net; admit it in the CSP instead of failing
+# on it (the choice geo.avarok.net makes on the same zone).
+[analytics]
+cloudflareWebAnalytics = true
+
+[llms]
+summary = "perennial is a set of persistent collections for Rust (HashMap, HashSet, OrdMap, OrdSet and an RRB Vector) and a drop-in replacement for im and im-rc 15.1: rename the dependency, no source change. MIT OR Apache-2.0, no unsafe, no_std plus alloc. cargo's own test suite passes with perennial-rc in place of im-rc."
+
+[[llms.sections]]
+title = "Project"
+routes = ["/"]
+
+[[llms.sections]]
+title = "Docs"
+routes = ["/docs/", "/docs/design/", "/docs/design/**", "/docs/compat/", "/docs/compat/**"]

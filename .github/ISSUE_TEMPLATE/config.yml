@@ -1,0 +1,7 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/Avarok-Cybersecurity/perennial/security/advisories/new
+    about: >-
+      Memory unsafety, double drops after a caught panic, or changes leaking between clones.
+      Please report these privately. See SECURITY.md.

@@ -1,0 +1,88 @@
+# site/build.mjs reads this file (GeoHarness does not). Values the template cannot derive.
+manifest = "crates/perennial/Cargo.toml"
+contact = "contact@avarok.net"
+docsDirs = ["docs", "docs/design", "docs/compat"]
+docsDescription = "The {name} documentation: item-by-item compatibility with {replaces.name} {replaces.version}, design notes, the safety and proof plan, and the benchmark method."
+homeCards = ["How it works", "What this does not prove"]
+
+[replaces]
+name = "im-rc"
+version = "15.1.0"
+license = "MPL-2.0"
+
+[software]
+programmingLanguage = ["Rust"]
+applicationSubCategory = "Rust library"
+
+[accent]
+light = "#be123c"
+dark = "#fb7f91"
+
+[hero]
+headline = "A drop-in replacement for {replaces.name}, with Vector concatenation {stat1} faster than imbl."
+lede = "Persistent HashMap, HashSet, OrdMap, OrdSet and Vector for Rust with O(1) clone, under the same paths and signatures as im and im-rc 15.1. cargo's own test suite passes with perennial-rc in place of im-rc. MIT OR Apache-2.0, no unsafe."
+actions = [
+  { label = "Get started", href = "/#quick-start" },
+  { label = "See the benchmarks", href = "/#benchmarks" },
+]
+migration = [
+  "# Cargo.toml: migrating is one line",
+  " [dependencies]",
+  "- im-rc = \"15.1\"",
+  "+ im-rc = { package = \"perennial-rc\", version = \"0.1\" }",
+]
+
+[[stats]]
+label = "faster Vector concat vs imbl"
+sub = "{ours} vs {theirs} ns per append · Arc · n = 100,000"
+from = { file = "bench/results/2026-12-01-apple-m3-max.jsonl", key = "contender", where = { family = "vector", workload = "concat", n = 100000 }, metric = "nsPerOp", ours = "perennial", theirs = "imbl", better = "lower" }
+
+[[stats]]
+label = "faster random index vs im-rc"
+sub = "{ours} vs {theirs} ns per read · Rc · n = 100,000"
+from = { file = "bench/results/2026-12-01-apple-m3-max.jsonl", key = "contender", where = { family = "vector", workload = "index-random", n = 100000 }, metric = "nsPerOp", ours = "perennial-rc", theirs = "im-rc", better = "lower" }
+
+[[stats]]
+label = "on cargo's own test suite"
+sub = "cargo lib 192 + resolver-tests 93 pass with perennial-rc as im-rc"
+value = "0 fail"
+
+[bench]
+file = "bench/results/2026-12-01-apple-m3-max.jsonl"
+key = "contender"
+where = { family = "vector", workload = "concat", n = 100000 }
+metric = "nsPerOp"
+title = "Vector concatenation, 1,000 appends, n = 100,000"
+caption = "Median of {runs} runs on an {cpu}. Raw data is committed; the chart is generated from it."
+unit = "nanoseconds per append, lower is better"
+rows = [
+  { match = "perennial-rc", label = "perennial-rc 0.1.0", ours = true },
+  { match = "perennial", label = "perennial 0.1.0", ours = true },
+  { match = "imbl", label = "imbl 7.0.2", ours = false },
+  { match = "im-rc", label = "im-rc 15.1.0", ours = false },
+  { match = "im", label = "im 15.1.0", ours = false },
+]
+
+[[nav]]
+label = "Docs"
+href = "/docs/"
+
+[[nav]]
+label = "Benchmarks"
+href = "/#benchmarks"
+
+[[nav]]
+label = "Compatibility"
+href = "/docs/compat/"
+
+[[nav]]
+label = "API"
+href = "{apiDocs}"
+
+[[nav]]
+label = "GitHub"
+href = "{repo}"
+
+[[nav]]
+label = "crates.io"
+href = "{registry}"

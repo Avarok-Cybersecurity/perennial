@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 223" width="900" height="223" role="img" aria-label="Resolver trace (OrdSet + HashMap)">
+<rect width="900" height="223" fill="#fcfcfb"/>
+<g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<text x="20" y="30" font-size="18" font-weight="600" fill="#17151f">Resolver trace (OrdSet + HashMap)</text>
+<text x="20" y="52" font-size="13" fill="#55516a">ns per operation, n = 100,000, median of 5 processes, log scale, lower is better</text>
+<line x1="150.0" y1="64" x2="150.0" y2="183" stroke="#e4e2ea"/>
+<text x="150.0" y="199" font-size="11" text-anchor="middle" fill="#55516a">100 ns</text>
+<line x1="363.3" y1="64" x2="363.3" y2="183" stroke="#e4e2ea"/>
+<text x="363.3" y="199" font-size="11" text-anchor="middle" fill="#55516a">1.00 µs</text>
+<line x1="576.7" y1="64" x2="576.7" y2="183" stroke="#e4e2ea"/>
+<text x="576.7" y="199" font-size="11" text-anchor="middle" fill="#55516a">10.0 µs</text>
+<line x1="790.0" y1="64" x2="790.0" y2="183" stroke="#e4e2ea"/>
+<text x="790.0" y="199" font-size="11" text-anchor="middle" fill="#55516a">100.0 µs</text>
+<text x="140" y="116.5" font-size="13" text-anchor="end" fill="#17151f">backtrack</text>
+<rect x="150" y="70" width="113.0" height="14" rx="2" fill="#be123c"/>
+<text x="269.0" y="81" font-size="11" fill="#55516a">339 ns</text>
+<rect x="150" y="87" width="147.9" height="14" rx="2" fill="#7a7590"/>
+<text x="303.9" y="98" font-size="11" fill="#55516a">494 ns</text>
+<rect x="150" y="104" width="113.3" height="14" rx="2" fill="#6e59a5"/>
+<text x="269.3" y="115" font-size="11" fill="#55516a">340 ns</text>
+<rect x="150" y="121" width="126.4" height="14" rx="2" fill="#b8b4c8"/>
+<text x="282.4" y="132" font-size="11" fill="#55516a">391 ns</text>
+<rect x="150" y="138" width="465.5" height="14" rx="2" fill="#3b82a6"/>
+<text x="621.5" y="149" font-size="11" fill="#55516a">15.2 µs</text>
+<rect x="150" y="209" width="10" height="10" rx="2" fill="#be123c"/>
+<text x="164" y="218" font-size="11" fill="#17151f">perennial-rc 0.1.0</text>
+<rect x="300" y="209" width="10" height="10" rx="2" fill="#7a7590"/>
+<text x="314" y="218" font-size="11" fill="#17151f">im-rc 15.1.0</text>
+<rect x="450" y="209" width="10" height="10" rx="2" fill="#6e59a5"/>
+<text x="464" y="218" font-size="11" fill="#17151f">perennial 0.1.0</text>
+<rect x="600" y="209" width="10" height="10" rx="2" fill="#b8b4c8"/>
+<text x="614" y="218" font-size="11" fill="#17151f">imbl 7.0.2</text>
+<rect x="750" y="209" width="10" height="10" rx="2" fill="#3b82a6"/>
+<text x="764" y="218" font-size="11" fill="#17151f">std</text>
+</g></svg>

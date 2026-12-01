@@ -1,0 +1,44 @@
+# perennial
+
+> perennial is a set of persistent (immutable, structurally shared) collections for Rust:
+> HashMap, HashSet, OrdMap, OrdSet and an RRB Vector, with O(1) clone. It is a drop-in
+> replacement for the im and im-rc 15.1 crates (same paths, names and signatures) and covers the
+> shared API of imbl 7. cargo's own library and resolver test suites pass with perennial-rc in
+> place of im-rc. It is an independent implementation with no unsafe code.
+
+Crates: perennial (Arc, like im) and perennial-rc (Rc, like im-rc); crates.io https://crates.io/crates/perennial
+Version: 0.1.0 (not yet published)
+License: MIT OR Apache-2.0
+Repository: https://github.com/Avarok-Cybersecurity/perennial
+Website: https://perennial.avarok.net
+Published by: Avarok Cybersecurity (https://github.com/Avarok-Cybersecurity)
+Rust: 1.85 or newer (the `proptest` feature needs 1.88); no_std + alloc supported
+
+## Migrating from im-rc or im
+
+Rename the dependency; no source change.
+
+    [dependencies]
+    im-rc = { package = "perennial-rc", version = "0.1" }   # was im-rc = "15.1"
+    im = { package = "perennial", version = "0.1" }         # was im = "15.1"
+
+Differences a caller can notice (docs/design/01-interface.md): `union` keeps self's values;
+HashMap/HashSet Hash and Ord do not depend on iteration order; `OrdMap::range(..).len()` is the
+range's length; `Vector::sort` is stable; `skip`/`truncate` past the end do not panic; type
+parameters are invariant; the `pool` feature is accepted but allocation is unchanged.
+
+## Speed (Apple M3 Max, n = 100,000, median of 5 processes)
+
+- Vector concat: 28.7x faster than imbl 7.0.2, 41.5x faster than im-rc 15.1.0.
+- Vector split and rejoin: 14.3x imbl, 16.2x im-rc. Random index: 2.7x imbl, 2.6x im-rc.
+- HashMap vs im-rc: iterate 8.4x, clone-then-mutate 1.9x, remove 1.5x, insert 1.3x; lookup 0.86x (slower).
+- HashMap vs imbl: iterate 1.6x, clone-then-mutate 1.3x; insert 0.76x, lookup 0.64x, remove 0.77x (slower).
+- OrdMap: 1.1x to 1.3x faster than both on insert, lookup and remove; 2.7x to 3.0x on iterate.
+- Raw data: bench/results/2026-12-01-apple-m3-max.jsonl
+
+## Docs
+
+- README: https://github.com/Avarok-Cybersecurity/perennial#readme
+- Compatibility, item by item: https://perennial.avarok.net/docs/compat/
+- Design: https://perennial.avarok.net/docs/design/
+- API: https://docs.rs/perennial

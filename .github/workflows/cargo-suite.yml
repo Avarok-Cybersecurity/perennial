@@ -1,0 +1,69 @@
+name: cargo suite
+
+# Runs rust-lang/cargo's own tests (MIT OR Apache-2.0) at a pinned commit twice: once as
+# published, with im-rc 15.1.0, and once with its im-rc dependency renamed to this
+# repository's perennial-rc. Nothing else in cargo is changed. Both legs must pass the same
+# tests: that is the drop-in claim for im-rc users.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_COMMIT: e3afa4237afe1bc321f107db0a0a44a7ff7c8265
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cargo:
+    name: cargo tests with ${{ matrix.collections }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        collections: [im-rc, perennial-rc]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: perennial
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: rust-lang/cargo
+          ref: ${{ env.CARGO_COMMIT }}
+          path: cargo
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: cargo
+          key: ${{ matrix.collections }}
+      - name: Point cargo's im-rc dependency at perennial-rc
+        if: matrix.collections == 'perennial-rc'
+        working-directory: cargo
+        run: |
+          set -euo pipefail
+          grep -q '^im-rc = "15.1.0"$' Cargo.toml
+          sed -i 's|^im-rc = "15.1.0"$|im-rc = { package = "perennial-rc", path = "../perennial/crates/perennial-rc" }|' Cargo.toml
+          grep -n '^im-rc' Cargo.toml
+      - name: Show which collections crate cargo links
+        working-directory: cargo
+        run: cargo tree -p cargo -i ${{ matrix.collections }} --depth 0
+      - name: cargo's library unit tests
+        working-directory: cargo
+        run: cargo test -p cargo --lib 2>&1 | tee ../unit.log
+      - name: cargo's resolver tests
+        working-directory: cargo
+        run: cargo test -p resolver-tests 2>&1 | tee ../resolver.log
+      - name: Summary
+        run: |
+          for f in unit resolver; do
+            echo "$f: $(grep -E '^test result:' $f.log | tr '\n' ' ')"
+          done | tee -a "$GITHUB_STEP_SUMMARY"

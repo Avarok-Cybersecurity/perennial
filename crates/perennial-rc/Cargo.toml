@@ -1,0 +1,40 @@
+[package]
+name = "perennial-rc"
+description = "Persistent collections for Rust on Rc: HashMap, HashSet, OrdMap, OrdSet and an RRB Vector. API-compatible with im-rc 15.1, so migrating is one Cargo.toml line."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation = "https://docs.rs/perennial-rc"
+readme = "../../README.md"
+keywords = ["persistent", "immutable", "data-structures", "im-rc", "rrb"]
+categories = ["data-structures", "no-std"]
+
+[features]
+default = ["std"]
+std = ["perennial/std"]
+serde = ["perennial/serde"]
+proptest = ["perennial/proptest", "std"]
+quickcheck = ["perennial/quickcheck", "std"]
+arbitrary = ["perennial/arbitrary"]
+debug = ["perennial/debug"]
+pool = ["perennial/pool"]
+refpool = ["pool"]
+
+[dependencies]
+perennial = { path = "../perennial", version = "=0.1.0", default-features = false }
+
+[dev-dependencies]
+im-rc = "=15.1.0"
+perennial = { path = "../perennial" }
+proptest = "1"
+serde_json = "1"
+
+[package.metadata.docs.rs]
+all-features = true
+
+[lints]
+workspace = true

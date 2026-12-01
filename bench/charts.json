@@ -1,0 +1,24 @@
+{
+  "inputs": ["bench/results/2026-12-01-apple-m3-max.jsonl"],
+  "n": 100000,
+  "pairs": [
+    { "ours": "perennial-rc", "theirs": "im-rc", "label": "Rc: perennial-rc vs im-rc 15.1.0" },
+    { "ours": "perennial", "theirs": "imbl", "label": "Arc: perennial vs imbl 7.0.2" },
+    { "ours": "perennial", "theirs": "im", "label": "Arc: perennial vs im 15.1.0" }
+  ],
+  "families": [
+    { "id": "vector", "title": "Vector", "workloads": ["concat", "split-join", "index-seq", "index-random", "push-back", "iterate"] },
+    { "id": "hashmap", "title": "HashMap", "workloads": ["insert", "lookup", "remove", "iterate", "clone-mutate"] },
+    { "id": "ordmap", "title": "OrdMap", "workloads": ["insert", "lookup", "remove", "iterate", "clone-mutate"] },
+    { "id": "resolver", "title": "Resolver trace (OrdSet + HashMap)", "workloads": ["backtrack"] }
+  ],
+  "contenders": [
+    { "id": "perennial-rc", "label": "perennial-rc 0.1.0" },
+    { "id": "im-rc", "label": "im-rc 15.1.0" },
+    { "id": "perennial", "label": "perennial 0.1.0" },
+    { "id": "imbl", "label": "imbl 7.0.2" },
+    { "id": "im", "label": "im 15.1.0" },
+    { "id": "rpds", "label": "rpds 1.2.1" },
+    { "id": "std", "label": "std" }
+  ]
+}
