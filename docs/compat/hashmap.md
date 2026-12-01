@@ -15,13 +15,13 @@ Lookup bounds follow im (`BK: Hash + Eq + ?Sized, K: Borrow<BK>`, 01:bounds); im
 |---|---|---|---|---|---|
 | `HashMap<K, V, S = RandomState>` (type) | struct with hasher parameter | alias `HashMap<K, V>` only (no `S`) | alias of `GenericHashMap<K, V, S, P>` keeping `S = RandomState` (01:generic) | same | `tests/compat_hashmap.rs::hash_map_type` |
 | `new() -> Self` | fresh `RandomState` per map | as im | as im (needs feature `std`) | same | `tests/compat_hashmap.rs::new` |
-| `with_pool(pool: &HashMapPool<K, V>) -> Self` | im-rc `pool` | absent | size-only handle | differs: pool does not pool allocations (01:pools) | `tests/compat_hashmap_features.rs::with_pool` (pending: needs a pool field in `GenericHashMap`) |
+| `with_pool(pool: &HashMapPool<K, V>) -> Self` | im-rc `pool` | absent | size-only handle | differs: pool does not pool allocations (01:pools) | `tests/compat_hashmap_features.rs::with_pool` |
 | `unit(k: K, v: V) -> HashMap<K, V>` | one mapping | as im (returns generic type) | as im | same | `tests/compat_hashmap.rs::unit` |
 | `with_hasher<RS>(h: RS) -> Self` where `Rc<S>`/`Arc<S>: From<RS>` | accepts `S` or the pointer | takes `S` | accepts anything `Into<Ptr<S>>`, so both call forms compile (01:bounds) | same | `tests/compat_hashmap.rs::with_hasher` |
-| `with_pool_hasher<RS>(pool, h: RS) -> Self` | im-rc `pool` | absent | size-only handle | differs: pool does not pool allocations (01:pools) | `tests/compat_hashmap_features.rs::with_pool_hasher` (pending: needs a pool field in `GenericHashMap`) |
+| `with_pool_hasher<RS>(pool, h: RS) -> Self` | im-rc `pool` | absent | size-only handle | differs: pool does not pool allocations (01:pools) | `tests/compat_hashmap_features.rs::with_pool_hasher` |
 | `hasher(&self) -> &Rc<S>` / `&Arc<S>` | pointer to builder | returns `&S` | returns `&Ptr<S>` (01:bounds) | same | `tests/compat_hashmap.rs::hasher` |
 | `new_from<K1, V1>(&self) -> HashMap<K1, V1, S>` | empty map sharing the hasher instance | as im | as im | same | `tests/compat_hashmap.rs::new_from` |
-| `pool(&self) -> &HashMapPool<K, V>` | im-rc `pool`; size 0 if none | absent | size-only handle | differs: handle only (01:pools) | `tests/compat_hashmap_features.rs::pool` (pending: needs a pool field in `GenericHashMap`) |
+| `pool(&self) -> &HashMapPool<K, V>` | im-rc `pool`; size 0 if none | absent | size-only handle | differs: handle only (01:pools) | `tests/compat_hashmap_features.rs::pool` |
 
 ## Queries
 

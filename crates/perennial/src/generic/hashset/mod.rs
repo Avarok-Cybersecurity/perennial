@@ -6,6 +6,8 @@
 mod algebra;
 mod convert;
 mod iter;
+#[cfg(feature = "pool")]
+mod pool;
 mod traits;
 
 use core::borrow::Borrow;

@@ -18,6 +18,8 @@ impl<K, V, S, P: SharedPointerKind> Clone for GenericHashMap<K, V, S, P> {
         GenericHashMap {
             trie: self.trie.clone(),
             hasher: self.hasher.clone(),
+            #[cfg(feature = "pool")]
+            pool: self.pool.clone(),
         }
     }
 }

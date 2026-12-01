@@ -1,4 +1,4 @@
-//! Feature-gated COMPAT rows of docs/compat/hashmap.md: serde, arbitrary, quickcheck.
+//! Feature-gated COMPAT rows of docs/compat/hashmap.md: serde, arbitrary, quickcheck, pool.
 #![allow(unused_imports)]
 
 mod compat_feature_support;
@@ -51,4 +51,34 @@ fn impl_quickcheck_arbitrary() {
     assert!(values.iter().any(|m| !m.is_empty()));
     let largest = values.iter().map(HashMap::len).max().unwrap_or(0);
     assert!(shrinks.iter().all(|m| m.len() <= largest));
+}
+
+#[cfg(feature = "pool")]
+#[test]
+fn with_pool() {
+    let pool = perennial::hashmap::HashMapPool::<i32, i32>::new(4);
+    let mut m = HashMap::with_pool(&pool);
+    m.insert(1, 1);
+    assert_eq!((m.len(), m.pool().pool_size()), (1, 4));
+    assert_eq!(m.clone().pool().pool_size(), 4);
+}
+
+#[cfg(feature = "pool")]
+#[test]
+fn with_pool_hasher() {
+    let pool = perennial::hashmap::HashMapPool::<i32, i32>::new(3);
+    let first: HashMap<i32, i32> = HashMap::new();
+    let mut m: HashMap<i32, i32> = HashMap::with_pool_hasher(&pool, first.hasher().clone());
+    m.insert(1, 1);
+    assert_eq!((m.len(), m.pool().pool_size()), (1, 3));
+    assert!(
+        core::ptr::eq(&**m.hasher(), &**first.hasher()),
+        "hasher shared"
+    );
+}
+
+#[cfg(feature = "pool")]
+#[test]
+fn pool() {
+    assert_eq!(hashmap! {1 => 2}.pool().pool_size(), 0, "no pool given");
 }
