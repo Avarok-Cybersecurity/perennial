@@ -54,19 +54,19 @@ fn push_front_into<A: Clone, P: SharedPointerKind>(
         return Err(leaf);
     }
     let b = P::make_mut(node).branch_mut();
+    let n = leaf.len();
     if height > 1 {
         let first = b.kids.first_mut().expect("vector tree: empty branch");
         match push_front_into::<A, P>(first, height - 1, leaf) {
             Ok(()) => {
-                b.refresh(height);
+                b.grow_first(n, height);
                 return Ok(());
             }
             Err(l) => leaf = l,
         }
     }
     if b.kids.len() < B {
-        b.kids.insert(0, wrap_path::<A, P>(leaf, 0, height - 1));
-        b.refresh(height);
+        b.push_kid_front(wrap_path::<A, P>(leaf, 0, height - 1), height);
         Ok(())
     } else {
         Err(leaf)
@@ -78,21 +78,11 @@ fn pop_front_from<A: Clone, P: SharedPointerKind>(
     height: usize,
 ) -> NodePtr<A, P> {
     let b = P::make_mut(node).branch_mut();
-    let leaf = if height == 1 {
-        b.kids.remove(0)
-    } else {
-        let first = b.kids.first_mut().expect("vector tree: empty branch");
-        let leaf = pop_front_from::<A, P>(first, height - 1);
-        if first.len() == 0 {
-            b.kids.remove(0);
-        }
-        leaf
-    };
-    if b.kids.is_empty() {
-        b.len = 0;
-        b.sizes = None;
-    } else {
-        b.refresh(height);
+    if height == 1 {
+        return b.pop_kid_front(height);
     }
+    let first = b.kids.first_mut().expect("vector tree: empty branch");
+    let leaf = pop_front_from::<A, P>(first, height - 1);
+    b.shrink_first(leaf.len(), height);
     leaf
 }

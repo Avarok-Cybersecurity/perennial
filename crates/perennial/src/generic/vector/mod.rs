@@ -22,6 +22,7 @@ mod invariants;
 mod iter;
 mod iter_mut;
 mod node;
+mod node_edit;
 mod picks;
 mod split;
 mod traits;

@@ -105,6 +105,7 @@ mod bodies {
         let inverted = panic_msg(|| x.focus().narrow(2..1));
         assert_eq!(inverted, NARROW);
         assert_eq!(panic_msg(|| x.focus().narrow(4..9)), NARROW);
+        assert_eq!(panic_msg(|| x.focus().narrow(3..4)), NARROW);
     }
 
     pub fn focus_split_at<P: SharedPointerKind>() {

@@ -1,6 +1,8 @@
 //! Splitting a tree at an index in O(log n): the path to the split point is cut in two and
 //! every child left of it goes left, every child right of it goes right, unchanged.
 
+use alloc::vec::Vec;
+
 use super::node::{unwrap_or_clone, Branch, Node, NodePtr};
 use super::tree::Tree;
 use crate::shared_ptr::SharedPointerKind;
@@ -45,26 +47,35 @@ fn split_node<A: Clone, P: SharedPointerKind>(
         }
         Node::Branch(b) => {
             let (j, sub) = b.locate(at, height);
+            let count = b.kids.len();
+            let left_sizes = b.sizes.as_ref().map(|s| {
+                let mut t = s[..j].to_vec();
+                t.extend((sub > 0).then_some(at));
+                t
+            });
+            let right_strict = b.sizes.is_none() && (sub == 0 || j + 1 == count);
+            let right_sizes =
+                (!right_strict).then(|| (j..count).map(|k| b.cum(k, height) - at).collect());
+            let total = b.len;
             let mut left = b.kids;
             let mut right = left.split_off(j);
             let child = right.remove(0);
             let (cl, cr) = split_node::<A, P>(child, height - 1, sub);
             left.extend(cl);
-            if let Some(cr) = cr {
-                right.insert(0, cr);
-            }
-            (wrap::<A, P>(left, height), wrap::<A, P>(right, height))
+            right.insert(0, cr.expect("vector tree: split point past the child"));
+            (
+                branch::<A, P>(left, at, left_sizes),
+                branch::<A, P>(right, total - at, right_sizes),
+            )
         }
     }
 }
 
-fn wrap<A, P: SharedPointerKind>(
-    kids: alloc::vec::Vec<NodePtr<A, P>>,
-    height: usize,
+/// A branch from parts already known, or `None` when there are no children.
+fn branch<A, P: SharedPointerKind>(
+    kids: Vec<NodePtr<A, P>>,
+    len: usize,
+    sizes: Option<Vec<usize>>,
 ) -> Option<NodePtr<A, P>> {
-    if kids.is_empty() {
-        None
-    } else {
-        Some(P::new(Node::Branch(Branch::from_kids(kids, height))))
-    }
+    (!kids.is_empty()).then(|| P::new(Node::Branch(Branch { len, sizes, kids })))
 }

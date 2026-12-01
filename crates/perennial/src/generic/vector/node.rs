@@ -200,48 +200,4 @@ impl<A, P: SharedPointerKind> Branch<A, P> {
             }
         }
     }
-
-    /// Adds `n` elements to the last child's count.
-    pub(crate) fn grow_last(&mut self, n: usize) {
-        self.len += n;
-        if let Some(last) = self.sizes.as_mut().and_then(|s| s.last_mut()) {
-            *last += n;
-        }
-    }
-
-    /// Removes `n` elements from the last child's count.
-    pub(crate) fn shrink_last(&mut self, n: usize) {
-        self.len -= n;
-        if let Some(last) = self.sizes.as_mut().and_then(|s| s.last_mut()) {
-            *last -= n;
-        }
-    }
-
-    /// Appends a child, keeping the node strict when the previous last child is full.
-    pub(crate) fn push_kid(&mut self, kid: NodePtr<A, P>, height: usize) {
-        let n = kid.len();
-        let prev_full = self
-            .kids
-            .last()
-            .is_none_or(|k| k.len() == capacity(height - 1));
-        self.kids.push(kid);
-        if self.sizes.is_none() && !prev_full {
-            self.refresh(height);
-            return;
-        }
-        self.len += n;
-        if let Some(s) = &mut self.sizes {
-            s.push(self.len);
-        }
-    }
-
-    /// Removes the last child.
-    pub(crate) fn pop_kid(&mut self) -> Option<NodePtr<A, P>> {
-        let kid = self.kids.pop()?;
-        self.len -= kid.len();
-        if let Some(s) = &mut self.sizes {
-            s.pop();
-        }
-        Some(kid)
-    }
 }
