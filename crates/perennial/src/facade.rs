@@ -16,6 +16,8 @@ macro_rules! __facade {
         pub use self::ordmap::{GenericOrdMap, OrdMap};
         pub use self::ordset::{GenericOrdSet, OrdSet};
         pub use self::vector::{GenericVector, Vector};
+        #[cfg(feature = "pool")]
+        pub use $crate::feature::pool::PoolHandle;
 
         $crate::__facade_hash!($P);
         $crate::__facade_ord!($P);

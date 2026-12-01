@@ -14,7 +14,7 @@ labels: [../COMPAT.md](../COMPAT.md). Rows here cover macros, modules, `iter::un
 | `ordmap!{k => v, ...}` | no trailing-comma arm in docs; empty form needs a type annotation | as im | as im | same | `tests/compat_crate.rs::ordmap_macro` |
 | `ordset![]` | no trailing-comma arm in docs | as im | as im | same | `tests/compat_crate.rs::ordset_macro` |
 | `get_in![target, k1 => k2 => ...]` | `Option<&T>` over nested Vector/OrdMap/HashMap; `None` on any missing step; map steps are `&key`, vector steps `usize` | as im | as im | same | `tests/compat_crate.rs::get_in_macro` |
-| `update_in![target, k1 => ... , value]` | persistent `update` per level; final map step inserts a missing key (docs say panic); missing intermediate or final vector index panics `Vector::index_mut: index out of bounds` | as im | as im (observed behaviour, not the docs sentence) | same | `tests/compat_crate.rs::update_in_macro` |
+| `update_in![target, k1 => ... , value]` | persistent `update` per level; final map step inserts a missing key (docs say panic); a missing intermediate step panics `update_in! macro: key not found in target` (observed black-box in im-rc; the spec's index_mut text holds only for the final vector index); recursive arms call the macro by its bare name, so a multi-step `im_rc::update_in!`/`get_in!` needs the macro imported | as im | as im (observed behaviour, not the docs sentence); multi-step calls also work through the full path | same | `tests/compat_crate.rs::update_in_macro` |
 
 ## Modules and root re-exports
 

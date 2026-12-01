@@ -85,7 +85,7 @@ fn update_in_macro() {
 }
 
 #[test]
-#[should_panic(expected = "Vector::index_mut: index out of bounds")]
+#[should_panic(expected = "update_in! macro: key not found in target")]
 fn update_in_macro_missing_intermediate_index() {
     let _ = update_in![vector![vector![1]], 3 => 0, 9];
 }

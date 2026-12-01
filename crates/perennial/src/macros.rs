@@ -57,10 +57,11 @@ macro_rules! __get_in {
 #[macro_export]
 macro_rules! __update_in {
     ($target:expr, $path:expr => $($tail:tt) => *, $value:expr) => {{
-        let mut inner = ::core::clone::Clone::clone(&$target);
-        let child = &mut inner[$path];
-        *child = $crate::__update_in!(*child, $($tail) => *, $value);
-        inner
+        let target = &$target;
+        let child = target
+            .get($path)
+            .expect("update_in! macro: key not found in target");
+        target.update($path, $crate::__update_in!(*child, $($tail) => *, $value))
     }};
     ($target:expr, $path:expr, $value:expr) => {{
         let inner = &$target;
