@@ -65,3 +65,7 @@ Every row is a differential-test exception with its own named test.
 | `HashMap`/`HashSet` `union` result hasher | `self`'s, as `self`'s values win |
 | pool sizes | `pool_size()` and the `*_pool_size()` accessors return the size passed at construction, 0 for a collection made without a pool; feature `refpool` exists as an alias of `pool` |
 | features `serde`, `arbitrary`, `quickcheck`, `proptest`, `debug` | both crates; `rayon` only in `perennial` (Rc is not `Send`) |
+| Vector inline storage (`is_inline`, `ptr_eq` of a small vector and its clone) | no inline storage: `is_inline` is true only when empty; a non-empty vector and its unmodified clone are `ptr_eq`, small ones included. Keeping elements in the struct would make clone O(n) for small vectors and buy nothing measurable |
+| `Focus::narrow` / `FocusMut::narrow` with an empty range | accepted, giving an empty focus, as slices and imbl do; only ranges outside the view panic (im's text) |
+| a panicking `Clone` while sorting a shared Vector | the panic propagates and the sorted handle is left empty; no element is dropped twice and the other handles keep their elements. Restoring the handle would need a second copy of every element |
+| variance of the type parameters | invariant in every parameter: the node pointer is the generic associated type `P::Pointer<T>`, which Rust treats as invariant. im and imbl are covariant, so code that coerces `Vector<&'static T>` to `Vector<&'a T>` must name the shorter lifetime up front |

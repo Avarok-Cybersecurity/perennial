@@ -10,12 +10,12 @@ are in [crate.md](crate.md). `HashSet: From<OrdSet>` rows are in [hashset.md](ha
 |---|---|---|---|---|---|
 | `OrdSet<A>` (type) | struct | alias of `GenericOrdSet<A, DefaultSharedPtr>` | alias of `GenericOrdSet<A, P>` (01:generic) | same | `tests/compat_ordset.rs::ord_set_type` |
 | `new() -> Self` | | as im | as im | same | `tests/compat_ordset.rs::new` |
-| `with_pool(pool: &OrdSetPool<A>) -> Self` | im-rc `pool` | absent | size-only handle | differs: pool does not pool allocations (01:pools) | `tests/compat_ordset.rs::with_pool` |
+| `with_pool(pool: &OrdSetPool<A>) -> Self` | im-rc `pool` | absent | size-only handle | differs: pool does not pool allocations (01:pools) | `tests/compat_ordset_features.rs::with_pool` |
 | `unit(a: A) -> Self` | | as im | as im | same | `tests/compat_ordset.rs::unit` |
 | `is_empty(&self) -> bool` | O(1) | as im | as im | same | `tests/compat_ordset.rs::is_empty` |
 | `len(&self) -> usize` | O(1) | as im | as im | same | `tests/compat_ordset.rs::len` |
 | `ptr_eq(&self, other: &Self) -> bool` | two empty → false | two empty → true | two empty → true | differs: empty sets are `ptr_eq` (01:ptr_eq-empty) | `tests/compat_ordset.rs::ptr_eq` |
-| `pool(&self) -> &OrdSetPool<A>` | im-rc `pool` | absent | size-only handle | differs: handle only (01:pools) | `tests/compat_ordset.rs::pool` |
+| `pool(&self) -> &OrdSetPool<A>` | im-rc `pool` | absent | size-only handle | differs: handle only (01:pools) | `tests/compat_ordset_features.rs::pool` |
 | `clear(&mut self)` | O(n) | as im | as im | same | `tests/compat_ordset.rs::clear` |
 
 ## Queries (`A: Ord`)
@@ -98,12 +98,12 @@ are in [crate.md](crate.md). `HashSet: From<OrdSet>` rows are in [hashset.md](ha
 | `impl From<&BTreeSet<A>>` | | as im | as im | same | `tests/compat_ordset.rs::impl_from_btree_set_ref` |
 | `impl From<std::collections::HashSet<A>>` | | as im | as im | same | `tests/compat_ordset.rs::impl_from_std_hash_set` |
 | `impl From<&std::collections::HashSet<A>>` | | as im | as im | same | `tests/compat_ordset.rs::impl_from_std_hash_set_ref` |
-| `impl From<HashSet<A, S>>` (crate's HashSet) | | as im | as im | same | `tests/compat_ordset.rs::impl_from_hash_set` |
-| `impl From<&HashSet<A, S>>` | | as im | as im | same | `tests/compat_ordset.rs::impl_from_hash_set_ref` |
+| `impl From<HashSet<A, S>>` (crate's HashSet) | | as im | as im | same | `tests/compat_ordset_convert.rs::impl_from_hash_set` |
+| `impl From<&HashSet<A, S>>` | | as im | as im | same | `tests/compat_ordset_convert.rs::impl_from_hash_set_ref` |
 | `impl From<&OrdSet<&A>> for OrdSet<OA>` | owning copy via `ToOwned` | as im | as im | same | `tests/compat_ordset.rs::impl_from_set_of_refs` |
-| `impl Serialize` (feature `serde`) | as a sequence | as im | as im | same | `tests/compat_ordset.rs::impl_serialize` |
-| `impl Deserialize` (feature `serde`) | from a sequence; duplicates collapse | as im | as im | same | `tests/compat_ordset.rs::impl_deserialize` |
-| `impl arbitrary::Arbitrary<'a>` (feature `arbitrary`) | yes | yes | yes | same | `tests/compat_ordset.rs::impl_arbitrary` |
-| `impl quickcheck::Arbitrary` (feature `quickcheck`) | im only | yes | both crates (01:features) | same | `tests/compat_ordset.rs::impl_quickcheck_arbitrary` |
+| `impl Serialize` (feature `serde`) | as a sequence | as im | as im | same | `tests/compat_ordset_features.rs::impl_serialize` |
+| `impl Deserialize` (feature `serde`) | from a sequence; duplicates collapse | as im | as im | same | `tests/compat_ordset_features.rs::impl_deserialize` |
+| `impl arbitrary::Arbitrary<'a>` (feature `arbitrary`) | yes | yes | yes | same | `tests/compat_ordset_features.rs::impl_arbitrary` |
+| `impl quickcheck::Arbitrary` (feature `quickcheck`) | im only | yes | both crates (01:features) | same | `tests/compat_ordset_features.rs::impl_quickcheck_arbitrary` |
 | `impl bincode::Encode / Decode` (feature `bincode`) | absent | yes | not provided | not provided: imbl-only, not in im's API; not in 0.1 (01:imbl-only) | — |
 | auto traits `Send` / `Sync` | im-rc neither; im when `A` is | as im | `perennial-rc` neither; `perennial` when `A` is | same | `tests/compat_ordset.rs::auto_traits` |

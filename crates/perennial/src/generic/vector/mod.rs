@@ -18,12 +18,15 @@ mod ends;
 mod focus;
 mod focus_mut;
 mod focus_mut_pick;
+#[cfg(feature = "debug")]
 mod invariants;
 mod iter;
 mod iter_mut;
 mod node;
 mod node_edit;
 mod picks;
+#[cfg(feature = "pool")]
+mod pool;
 mod split;
 mod traits;
 mod tree;
@@ -49,6 +52,8 @@ pub struct GenericVector<A, P: SharedPointerKind> {
     tree: Tree<A, P>,
     /// Elements after the tree, in order; always a leaf node.
     tail: Option<NodePtr<A, P>>,
+    #[cfg(feature = "pool")]
+    pool: crate::feature::pool::RRBPool<A>,
 }
 
 impl<A, P: SharedPointerKind> GenericVector<A, P> {
@@ -59,6 +64,8 @@ impl<A, P: SharedPointerKind> GenericVector<A, P> {
             head: None,
             tree: Tree::default(),
             tail: None,
+            #[cfg(feature = "pool")]
+            pool: Default::default(),
         }
     }
 
@@ -125,6 +132,8 @@ impl<A, P: SharedPointerKind> Clone for GenericVector<A, P> {
             head: self.head.clone(),
             tree: self.tree.clone(),
             tail: self.tail.clone(),
+            #[cfg(feature = "pool")]
+            pool: self.pool.clone(),
         }
     }
 }

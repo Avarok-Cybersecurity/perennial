@@ -16,12 +16,12 @@ for `perennial` (Arc) and `perennial-rc` (Rc) alike.
 | `Vector<A>` (type) | struct | alias of `GenericVector<A, DefaultSharedPtr>` | alias of `GenericVector<A, P>` with the crate's pointer kind (01:generic) | same | `tests/compat_vector.rs::vector_type` |
 | `new() -> Self` | empty, O(1) | as im | as im | same | `tests/compat_vector.rs::new` |
 | `unit(a: A) -> Self` | one element | as im | as im | same | `tests/compat_vector.rs::unit` |
-| `with_pool(pool: &RRBPool<A>) -> Self` | im-rc, feature `pool` | absent | provided; pool is a size-only handle, allocation unchanged | differs: pool does not pool allocations (01:pools) | `tests/compat_vector.rs::with_pool` |
-| `pool(&self) -> &RRBPool<A>` | im-rc `pool`; size-0 pool if none given | absent | provided as a size-only handle | differs: handle only, no pooled memory (01:pools) | `tests/compat_vector.rs::pool` |
+| `with_pool(pool: &RRBPool<A>) -> Self` | im-rc, feature `pool` | absent | provided; pool is a size-only handle, allocation unchanged | differs: pool does not pool allocations (01:pools) | `tests/compat_vector_features.rs::with_pool` |
+| `pool(&self) -> &RRBPool<A>` | im-rc `pool`; size-0 pool if none given | absent | provided as a size-only handle | differs: handle only, no pooled memory (01:pools) | `tests/compat_vector_features.rs::pool` |
 | `len(&self) -> usize` | O(1) | as im | as im | same | `tests/compat_vector.rs::len` |
 | `is_empty(&self) -> bool` | `len() == 0` | as im | as im | same | `tests/compat_vector.rs::is_empty` |
-| `is_inline(&self) -> bool` | true while held in the struct; capacity implementation-defined (observed 0..=12 for `i32`) | as im | true for empty; the inline capacity is implementation-defined and not fixed by 01 | same | `tests/compat_vector.rs::is_inline` |
-| `ptr_eq(&self, other: &Self) -> bool` | O(1) identity; never true for inline; two `new()` → false | as im (Vector: false) | as im (01 row "ptr_eq": false for Vector) | same | `tests/compat_vector.rs::ptr_eq` |
+| `is_inline(&self) -> bool` | true while held in the struct; capacity implementation-defined (observed 0..=12 for `i32`) | as im | true only when empty: no elements are stored in the struct itself | differs: no inline storage (01:no-inline) | `tests/compat_vector.rs::is_inline` |
+| `ptr_eq(&self, other: &Self) -> bool` | O(1) identity; never true for inline; two `new()` → false | as im (Vector: false) | false for empty vectors (01:ptr_eq-empty); true for any non-empty vector and its unmodified clone, small ones included | differs: a small vector shares heap storage with its clone (01:no-inline) | `tests/compat_vector.rs::ptr_eq` |
 | `clear(&mut self)` | drop all, O(n) | as im | as im | same | `tests/compat_vector.rs::clear` |
 
 ## Element access and search
@@ -76,8 +76,8 @@ for `perennial` (Arc) and `perennial-rc` (Rc) alike.
 | `truncate(&mut self, len: usize)` | `len > current` panics `assertion failed: index <= self.len()` | no-op (≥ 2.0.3) | as imbl: no-op | differs: no panic past the end (01:skip-truncate-split) | `tests/compat_vector.rs::truncate` |
 | `slice(&mut self, r: impl RangeBounds<usize>) -> Self` | removes and returns the range; inverted → empty, self unchanged; start ≥ len → empty; end > len panics `assertion failed: index <= self.len()` | as im | as im | same | `tests/compat_vector.rs::slice` |
 | `retain(&mut self, f: FnMut(&A) -> bool)` | keeps order, O(n) | as im | as im | same | `tests/compat_vector.rs::retain` |
-| `sort(&mut self)` (`A: Ord`) | unstable; Miri flags it at 140 elements | as im | stable | differs: stable sort (01:sort) | `tests/compat_vector.rs::sort` |
-| `sort_by(&mut self, cmp: Fn(&A, &A) -> Ordering)` | unstable; note `Fn`, not `FnMut` | as im | stable; same `Fn` bound | differs: stable sort (01:sort) | `tests/compat_vector.rs::sort_by` |
+| `sort(&mut self)` (`A: Ord`) | unstable; Miri flags it at 140 elements | as im | stable; Miri-clean; a panicking `Clone` while sorting a shared vector leaves that handle empty | differs: stable sort (01:sort); panicking `Clone` empties the handle (01:sort-clone-panic) | `tests/compat_vector.rs::sort` |
+| `sort_by(&mut self, cmp: Fn(&A, &A) -> Ordering)` | unstable; note `Fn`, not `FnMut` | as im | stable; same `Fn` bound; panicking `Clone` as `sort` | differs: stable sort (01:sort); panicking `Clone` empties the handle (01:sort-clone-panic) | `tests/compat_vector.rs::sort_by` |
 
 ## Views and iteration entry points
 
@@ -108,7 +108,7 @@ for `perennial` (Arc) and `perennial-rc` (Rc) alike.
 | `Focus::get(&mut self, i: usize) -> Option<&A>` | index relative to the view | as im | as im | same | `tests/compat_vector.rs::focus_get` |
 | `Focus::index(&mut self, i: usize) -> &A` | out of range panics `index out of bounds` | as im | as im | same | `tests/compat_vector.rs::focus_index` |
 | `Focus::chunk_at(&mut self, i: usize) -> (Range<usize>, &[A])` | slice holding `i` and its view-relative range; out of range panics `vector::Focus::chunk_at: index out of bounds` | as im | as im; chunk boundaries are perennial's own (observed 64-wide chunks are not contractual) | same | `tests/compat_vector.rs::focus_chunk_at` |
-| `Focus::narrow(self, r: impl RangeBounds<usize>) -> Self` | outside the view panics `range end index 9 out of range for slice of length 3` (slice-style text) | panics `vector::Focus::narrow: range out of bounds` | im's text (01:panic-text) | same | `tests/compat_vector.rs::focus_narrow` |
+| `Focus::narrow(self, r: impl RangeBounds<usize>) -> Self` | outside the view panics `range end index 9 out of range for slice of length 3` (slice-style text) | panics `vector::Focus::narrow: range out of bounds` | im's text (01:panic-text); an empty range inside or at the end of the view is accepted and gives an empty focus, as slices and imbl do | differs: empty ranges accepted (01:narrow-empty) | `tests/compat_vector.rs::focus_narrow` |
 | `Focus::split_at(self, i: usize) -> (Self, Self)` | `i >= len` panics `vector::Focus::split_at: index out of bounds` (even `i == len`) | `i == len` → `(all, empty)`; panics only for `i > len`, same text | as imbl | differs: `split_at(len)` allowed (01:skip-truncate-split) | `tests/compat_vector.rs::focus_split_at` |
 | `impl Clone for Focus` | yes | yes | yes | same | `tests/compat_vector.rs::focus_impl_clone` |
 | `impl From<FocusMut<'a, A>> for Focus<'a, A>` | yes | yes | yes | same | `tests/compat_vector.rs::focus_impl_from_focus_mut` |
@@ -131,7 +131,7 @@ for `perennial` (Arc) and `perennial-rc` (Rc) alike.
 | `FocusMut::pair(&mut self, a, b, f: FnMut(&mut A, &mut A) -> B) -> B` | equal panics `vector::FocusMut::pair: indices cannot be equal!`; out of range `index out of bounds` | out of range `index out of bounds or overlapping` | im's texts (01:panic-text) | same | `tests/compat_vector.rs::focus_mut_pair` |
 | `FocusMut::triplet(&mut self, a, b, c, f: FnMut(&mut A, &mut A, &mut A) -> B) -> B` | two equal panic `vector::FocusMut::triplet: indices cannot be equal!` | as im | as im | same | `tests/compat_vector.rs::focus_mut_triplet` |
 | `FocusMut::chunk_at(&mut self, i: usize) -> (Range<usize>, &mut [A])` | | as im | as im; chunk boundaries perennial's own | same | `tests/compat_vector.rs::focus_mut_chunk_at` |
-| `FocusMut::narrow(self, r: impl RangeBounds<usize>) -> Self` | panics as `Focus::narrow` | imbl text | im's text (01:panic-text) | same | `tests/compat_vector.rs::focus_mut_narrow` |
+| `FocusMut::narrow(self, r: impl RangeBounds<usize>) -> Self` | panics as `Focus::narrow` | imbl text | im's text (01:panic-text); empty ranges accepted as `Focus::narrow` | differs: empty ranges accepted (01:narrow-empty) | `tests/compat_vector.rs::focus_mut_narrow` |
 | `FocusMut::split_at(self, i: usize) -> (Self, Self)` | as `Focus::split_at` (panics at `len`) | as `Focus::split_at` (accepts `len`) | as imbl | differs: `split_at(len)` allowed (01:skip-truncate-split) | `tests/compat_vector.rs::focus_mut_split_at` |
 | `FocusMut::unmut(self) -> Focus<'a, A>` | | as im | as im | same | `tests/compat_vector.rs::focus_mut_unmut` |
 | `impl IntoIterator for FocusMut` (Item `&'a mut A`) | | as im | as im | same | `tests/compat_vector.rs::focus_mut_impl_into_iterator` |
@@ -147,8 +147,8 @@ for `perennial` (Arc) and `perennial-rc` (Rc) alike.
 | `impl Clone for vector::ConsumingIter` | absent | present | provided (01 "imbl additions kept") | added (imbl API) | `tests/compat_vector.rs::consuming_iter_impl_clone` |
 | `vector::Chunks<'a, A>` (Item `&'a [A]`) | Iterator, DoubleEnded, Fused | as im | as im | same | `tests/compat_vector.rs::chunks_type` |
 | `vector::ChunksMut<'a, A>` (Item `&'a mut [A]`) | Iterator, DoubleEnded, Fused | as im | as im | same | `tests/compat_vector.rs::chunks_mut_type` |
-| `vector::rayon::ParIter<'a, A>` (feature `rayon`) | im only (not im-rc) | present | `perennial` only; Rc is not `Send` (01:features) | same | `tests/compat_vector.rs::par_iter_type` |
-| `vector::rayon::ParIterMut<'a, A>` (feature `rayon`) | im only | present | `perennial` only (01:features) | same | `tests/compat_vector.rs::par_iter_mut_type` |
+| `vector::rayon::ParIter<'a, A>` (feature `rayon`) | im only (not im-rc) | present | `perennial` only; Rc is not `Send` (01:features) | same | `tests/compat_vector_features.rs::par_iter_type` |
+| `vector::rayon::ParIterMut<'a, A>` (feature `rayon`) | im only | present | `perennial` only (01:features) | same | `tests/compat_vector_features.rs::par_iter_mut_type` |
 | `impl IntoParallelRefIterator for Vector` (`par_iter`) | indexed, order-preserving | as im | as im | same | `tests/compat_vector.rs::impl_into_parallel_ref_iterator` |
 | `impl IntoParallelRefMutIterator for Vector` (`par_iter_mut`) | indexed, order-preserving | as im | as im | same | `tests/compat_vector.rs::impl_into_parallel_ref_mut_iterator` |
 
@@ -179,9 +179,9 @@ for `perennial` (Arc) and `perennial-rc` (Rc) alike.
 | `impl From<&[A]>` | | as im | as im | same | `tests/compat_vector.rs::impl_from_slice` |
 | `impl From<&Vector<&A>> for Vector<OA>` (via `ToOwned`) | clones out of a vector of references | as im | as im | same | `tests/compat_vector.rs::impl_from_vector_of_refs` |
 | `impl From<[A; N]>` | absent | present | provided (01 "imbl additions kept") | added (imbl API) | `tests/compat_vector.rs::impl_from_array` |
-| `impl Serialize` (feature `serde`) | as a sequence | as im | as im | same | `tests/compat_vector.rs::impl_serialize` |
-| `impl Deserialize` (feature `serde`) | from a sequence; object input → `invalid type: map, expected a sequence` | as im | as im | same | `tests/compat_vector.rs::impl_deserialize` |
-| `impl arbitrary::Arbitrary<'a>` (feature `arbitrary`) | yes | yes | yes | same | `tests/compat_vector.rs::impl_arbitrary` |
-| `impl quickcheck::Arbitrary` (feature `quickcheck`) | im only (not im-rc) | yes | both crates (01:features) | same | `tests/compat_vector.rs::impl_quickcheck_arbitrary` |
+| `impl Serialize` (feature `serde`) | as a sequence | as im | as im | same | `tests/compat_vector_features.rs::impl_serialize` |
+| `impl Deserialize` (feature `serde`) | from a sequence; object input → `invalid type: map, expected a sequence` | as im | as im | same | `tests/compat_vector_features.rs::impl_deserialize` |
+| `impl arbitrary::Arbitrary<'a>` (feature `arbitrary`) | yes | yes | yes | same | `tests/compat_vector_features.rs::impl_arbitrary` |
+| `impl quickcheck::Arbitrary` (feature `quickcheck`) | im only (not im-rc) | yes | both crates (01:features) | same | `tests/compat_vector_features.rs::impl_quickcheck_arbitrary` |
 | `impl bincode::Encode / Decode` (feature `bincode`) | absent | yes | not provided | not provided: imbl-only, not in im's API; not in 0.1 (01:imbl-only) | — |
 | auto traits `Send` / `Sync` | im-rc neither; im when `A: Send + Sync` | as im | `perennial-rc` neither; `perennial` when `A: Send + Sync` | same | `tests/compat_vector.rs::auto_traits` |

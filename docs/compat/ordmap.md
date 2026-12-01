@@ -14,12 +14,12 @@ and no `iter_mut` on OrdMap in im 15.1 or imbl 7; perennial adds neither.
 |---|---|---|---|---|---|
 | `OrdMap<K, V>` (type) | struct | alias of `GenericOrdMap<K, V, DefaultSharedPtr>` | alias of `GenericOrdMap<K, V, P>` (01:generic) | same | `tests/compat_ordmap.rs::ord_map_type` |
 | `new() -> Self` | O(1) | as im | as im | same | `tests/compat_ordmap.rs::new` |
-| `with_pool(pool: &OrdMapPool<K, V>) -> Self` | im-rc `pool` | absent | size-only handle | differs: pool does not pool allocations (01:pools) | `tests/compat_ordmap.rs::with_pool` |
+| `with_pool(pool: &OrdMapPool<K, V>) -> Self` | im-rc `pool` | absent | size-only handle | differs: pool does not pool allocations (01:pools) | `tests/compat_ordmap_features.rs::with_pool` |
 | `unit(k: K, v: V) -> Self` | | as im | as im | same | `tests/compat_ordmap.rs::unit` |
 | `is_empty(&self) -> bool` | O(1) | as im | as im | same | `tests/compat_ordmap.rs::is_empty` |
 | `len(&self) -> usize` | O(1) | as im | as im | same | `tests/compat_ordmap.rs::len` |
 | `ptr_eq(&self, other: &Self) -> bool` | clone → true, edited clone → false, two empty → false | two empty → true | two empty → true | differs: empty maps are `ptr_eq` (01:ptr_eq-empty) | `tests/compat_ordmap.rs::ptr_eq` |
-| `pool(&self) -> &OrdMapPool<K, V>` | im-rc `pool` | absent | size-only handle | differs: handle only (01:pools) | `tests/compat_ordmap.rs::pool` |
+| `pool(&self) -> &OrdMapPool<K, V>` | im-rc `pool` | absent | size-only handle | differs: handle only (01:pools) | `tests/compat_ordmap_features.rs::pool` |
 | `clear(&mut self)` | O(n) | as im | as im | same | `tests/compat_ordmap.rs::clear` |
 
 ## Lookup and navigation (`K: Ord`)
@@ -177,12 +177,12 @@ and no `iter_mut` on OrdMap in im 15.1 or imbl 7; perennial adds neither.
 | `impl From<&BTreeMap<RK, RV>>` | | as im | as im | same | `tests/compat_ordmap.rs::impl_from_btree_map_ref` |
 | `impl From<std::collections::HashMap<RK, RV>>` | | as im | as im | same | `tests/compat_ordmap.rs::impl_from_std_hash_map` |
 | `impl From<&std::collections::HashMap<RK, RV>>` | | as im | as im | same | `tests/compat_ordmap.rs::impl_from_std_hash_map_ref` |
-| `impl From<HashMap<K, V, S>>` (crate's HashMap) | | as im | as im | same | `tests/compat_ordmap.rs::impl_from_hash_map` |
-| `impl From<&HashMap<K, V, S>>` | | as im | as im | same | `tests/compat_ordmap.rs::impl_from_hash_map_ref` |
+| `impl From<HashMap<K, V, S>>` (crate's HashMap) | | as im | as im | same | `tests/compat_ordmap_from_hash_map.rs::impl_from_hash_map` |
+| `impl From<&HashMap<K, V, S>>` | | as im | as im | same | `tests/compat_ordmap_from_hash_map.rs::impl_from_hash_map_ref` |
 | `impl From<&OrdMap<&K, &V>> for OrdMap<OK, OV>` | owning copy via `ToOwned` | as im | as im | same | `tests/compat_ordmap.rs::impl_from_map_of_refs` |
-| `impl Serialize` (feature `serde`) | as a map | as im | as im | same | `tests/compat_ordmap.rs::impl_serialize` |
-| `impl Deserialize` (feature `serde`) | last duplicate wins; array input → `invalid type: sequence, expected a sequence` | as im | as im, including the error text | same | `tests/compat_ordmap.rs::impl_deserialize` |
-| `impl arbitrary::Arbitrary<'a>` (feature `arbitrary`) | yes | yes | yes | same | `tests/compat_ordmap.rs::impl_arbitrary` |
-| `impl quickcheck::Arbitrary` (feature `quickcheck`) | im only | yes | both crates (01:features) | same | `tests/compat_ordmap.rs::impl_quickcheck_arbitrary` |
+| `impl Serialize` (feature `serde`) | as a map | as im | as im | same | `tests/compat_ordmap_features.rs::impl_serialize` |
+| `impl Deserialize` (feature `serde`) | last duplicate wins; array input → `invalid type: sequence, expected a sequence` | as im | as im, including the error text | same | `tests/compat_ordmap_features.rs::impl_deserialize` |
+| `impl arbitrary::Arbitrary<'a>` (feature `arbitrary`) | yes | yes | yes | same | `tests/compat_ordmap_features.rs::impl_arbitrary` |
+| `impl quickcheck::Arbitrary` (feature `quickcheck`) | im only | yes | both crates (01:features) | same | `tests/compat_ordmap_features.rs::impl_quickcheck_arbitrary` |
 | `impl bincode::Encode / Decode` (feature `bincode`) | absent | yes | not provided | not provided: imbl-only, not in im's API; not in 0.1 (01:imbl-only) | — |
 | auto traits `Send` / `Sync` | im-rc neither; im when contents are | as im | `perennial-rc` neither; `perennial` when contents are | same | `tests/compat_ordmap.rs::auto_traits` |

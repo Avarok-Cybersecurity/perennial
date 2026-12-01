@@ -91,6 +91,8 @@ impl<A: Clone, P: SharedPointerKind> GenericVector<A, P> {
                 head: Some(P::new(right_head)),
                 tree: mem::take(&mut self.tree),
                 tail: self.tail.take(),
+                #[cfg(feature = "pool")]
+                pool: self.pool.clone(),
             };
         }
         let i = index - hl;

@@ -13,13 +13,13 @@ no `HashSet::get` in im 15.1 or imbl 7; perennial adds neither.
 |---|---|---|---|---|---|
 | `HashSet<A, S = RandomState>` (type) | struct with hasher parameter | alias `HashSet<A>` only | alias of `GenericHashSet<A, S, P>` keeping `S = RandomState` (01:generic) | same | `tests/compat_hashset.rs::hash_set_type` |
 | `new() -> Self` | fresh `RandomState` | as im | as im (needs feature `std`) | same | `tests/compat_hashset.rs::new` |
-| `with_pool(pool: &HashSetPool<A>) -> Self` | im-rc `pool` | absent | size-only handle | differs: pool does not pool allocations (01:pools) | `tests/compat_hashset.rs::with_pool` |
+| `with_pool(pool: &HashSetPool<A>) -> Self` | im-rc `pool` | absent | size-only handle | differs: pool does not pool allocations (01:pools) | `tests/compat_hashset_features.rs::with_pool` (pending: needs a pool field in `GenericHashMap`) |
 | `unit(a: A) -> Self` | one element | as im | as im | same | `tests/compat_hashset.rs::unit` |
 | `with_hasher<RS>(h: RS) -> Self` | accepts `S` or the pointer | takes `S` | accepts anything `Into<Ptr<S>>` (01:bounds) | same | `tests/compat_hashset.rs::with_hasher` |
-| `with_pool_hasher<RS>(pool, h: RS) -> Self` | im-rc `pool` | absent | size-only handle | differs: pool does not pool allocations (01:pools) | `tests/compat_hashset.rs::with_pool_hasher` |
+| `with_pool_hasher<RS>(pool, h: RS) -> Self` | im-rc `pool` | absent | size-only handle | differs: pool does not pool allocations (01:pools) | `tests/compat_hashset_features.rs::with_pool_hasher` (pending: needs a pool field in `GenericHashMap`) |
 | `hasher(&self) -> &Rc<S>` / `&Arc<S>` | | `&S` | `&Ptr<S>` (01:bounds) | same | `tests/compat_hashset.rs::hasher` |
 | `new_from<A1>(&self) -> HashSet<A1, S>` | empty set sharing the hasher | parameter named `A2` | as im | same | `tests/compat_hashset.rs::new_from` |
-| `pool(&self) -> &HashSetPool<A>` | im-rc `pool` | absent | size-only handle | differs: handle only (01:pools) | `tests/compat_hashset.rs::pool` |
+| `pool(&self) -> &HashSetPool<A>` | im-rc `pool` | absent | size-only handle | differs: handle only (01:pools) | `tests/compat_hashset_features.rs::pool` (pending: needs a pool field in `GenericHashMap`) |
 | `is_empty(&self) -> bool` | O(1) | as im | as im | same | `tests/compat_hashset.rs::is_empty` |
 | `len(&self) -> usize` | O(1) | as im | as im | same | `tests/compat_hashset.rs::len` |
 | `ptr_eq(&self, other: &Self) -> bool` | two empty → false | two empty → true | two empty → true | differs: empty sets are `ptr_eq` (01:ptr_eq-empty) | `tests/compat_hashset.rs::ptr_eq` |
@@ -83,15 +83,15 @@ no `HashSet::get` in im 15.1 or imbl 7; perennial adds neither.
 | `impl From<BTreeSet<A>>` (by value) | absent | implied by the spec's wording | provided alongside the by-reference form (01:btreeset-by-value) | added (imbl API) | `tests/compat_hashset.rs::impl_from_btree_set` |
 | `impl From<std::collections::HashSet<A>>` | | as im | as im | same | `tests/compat_hashset.rs::impl_from_std_hash_set` |
 | `impl From<&std::collections::HashSet<A>>` | | as im | as im | same | `tests/compat_hashset.rs::impl_from_std_hash_set_ref` |
-| `impl From<Vector<A>>` | added in im 15.1.0 | as im | as im | same | `tests/compat_hashset.rs::impl_from_vector` |
-| `impl From<&Vector<A>>` | added in im 15.1.0 | as im | as im | same | `tests/compat_hashset.rs::impl_from_vector_ref` |
-| `impl From<OrdSet<A>>` | | as im | as im | same | `tests/compat_hashset.rs::impl_from_ord_set` |
-| `impl From<&OrdSet<A>>` | | as im | as im | same | `tests/compat_hashset.rs::impl_from_ord_set_ref` |
+| `impl From<Vector<A>>` | added in im 15.1.0 | as im | as im | same | `tests/compat_hashset_convert.rs::impl_from_vector` |
+| `impl From<&Vector<A>>` | added in im 15.1.0 | as im | as im | same | `tests/compat_hashset_convert.rs::impl_from_vector_ref` |
+| `impl From<OrdSet<A>>` | | as im | as im | same | `tests/compat_hashset_convert.rs::impl_from_ord_set` |
+| `impl From<&OrdSet<A>>` | | as im | as im | same | `tests/compat_hashset_convert.rs::impl_from_ord_set_ref` |
 | `impl From<&HashSet<&A, SA>> for HashSet<OA, SB>` | owning copy via `ToOwned` | as im | as im | same | `tests/compat_hashset.rs::impl_from_set_of_refs` |
 | `impl From<[A; N]>` | absent | present | provided (01 "imbl additions kept") | added (imbl API) | `tests/compat_hashset.rs::impl_from_array` |
-| `impl Serialize` (feature `serde`) | as a sequence | as im | as im | same | `tests/compat_hashset.rs::impl_serialize` |
-| `impl Deserialize` (feature `serde`) | from a sequence; duplicates collapse | as im | as im | same | `tests/compat_hashset.rs::impl_deserialize` |
-| `impl arbitrary::Arbitrary<'a>` (feature `arbitrary`) | yes | yes | yes | same | `tests/compat_hashset.rs::impl_arbitrary` |
-| `impl quickcheck::Arbitrary` (feature `quickcheck`) | im only | yes | both crates (01:features) | same | `tests/compat_hashset.rs::impl_quickcheck_arbitrary` |
+| `impl Serialize` (feature `serde`) | as a sequence | as im | as im | same | `tests/compat_hashset_features.rs::impl_serialize` |
+| `impl Deserialize` (feature `serde`) | from a sequence; duplicates collapse | as im | as im | same | `tests/compat_hashset_features.rs::impl_deserialize` |
+| `impl arbitrary::Arbitrary<'a>` (feature `arbitrary`) | yes | yes | yes | same | `tests/compat_hashset_features.rs::impl_arbitrary` |
+| `impl quickcheck::Arbitrary` (feature `quickcheck`) | im only | yes | both crates (01:features) | same | `tests/compat_hashset_features.rs::impl_quickcheck_arbitrary` |
 | `impl bincode::Encode / Decode` (feature `bincode`) | absent | yes | not provided | not provided: imbl-only, not in im's API; not in 0.1 (01:imbl-only) | — |
 | auto traits `Send` / `Sync` | im-rc neither; im when `A` is | as im | `perennial-rc` neither; `perennial` when `A` is | same | `tests/compat_hashset.rs::auto_traits` |
