@@ -1,4 +1,4 @@
-//! COMPAT rows of docs/compat/crate.md for the Cargo features and the proptest strategies.
+//! COMPAT rows of docs/compat/features.md for the Cargo features and the proptest strategies.
 //! Each row's test is compiled with its feature; CI runs `cargo test --all-features`.
 #![allow(unused_imports)]
 

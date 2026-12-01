@@ -2,8 +2,8 @@
 
 Spec: `docs/spec/vector-1.md`, `docs/spec/vector-2.md`, `docs/spec/ordering-and-equality.md`.
 Decisions: `docs/design/01-interface.md`. Legend, status vocabulary and the `01:` labels are
-defined in [../COMPAT.md](../COMPAT.md). `GenericVector` and `RRBPool` rows are in
-[crate.md](crate.md); `HashSet: From<Vector<A>>` rows are in [hashset.md](hashset.md) (the
+defined in [../COMPAT.md](../COMPAT.md). `GenericVector` rows are in [crate.md](crate.md),
+`RRBPool` rows in [features.md](features.md); `HashSet: From<Vector<A>>` rows are in [hashset.md](hashset.md) (the
 target type's file owns a conversion).
 
 Unless a row says otherwise, the impl block is `impl<A: Clone> Vector<A>` and every row holds

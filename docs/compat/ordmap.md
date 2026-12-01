@@ -2,7 +2,8 @@
 
 Spec: `docs/spec/ordmap-1.md`, `docs/spec/ordmap-2.md`, `docs/spec/set-algebra.md`,
 `docs/spec/ordering-and-equality.md`, `docs/spec/00-overview.md` §3. Legend and `01:` labels:
-[../COMPAT.md](../COMPAT.md). `GenericOrdMap` and `OrdMapPool` rows are in [crate.md](crate.md).
+[../COMPAT.md](../COMPAT.md). `GenericOrdMap` rows are in [crate.md](crate.md),
+`OrdMapPool` rows in [features.md](features.md).
 There is no `HashMap: From<OrdMap>` in the spec.
 
 Lookup bounds follow im (`BK: Ord + ?Sized, K: Borrow<BK>`, 01:bounds). There is no `retain`

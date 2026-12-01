@@ -1,8 +1,8 @@
 # Compatibility: HashSet
 
 Spec: `docs/spec/hashset.md`, `docs/spec/set-algebra.md`, `docs/spec/hashing.md`. Legend and
-`01:` labels: [../COMPAT.md](../COMPAT.md). `GenericHashSet` and `HashSetPool` rows are in
-[crate.md](crate.md). `OrdSet: From<HashSet>` rows are in [ordset.md](ordset.md).
+`01:` labels: [../COMPAT.md](../COMPAT.md). `GenericHashSet` rows are in [crate.md](crate.md),
+`HashSetPool` rows in [features.md](features.md). `OrdSet: From<HashSet>` rows are in [ordset.md](ordset.md).
 
 Not items, recorded for completeness: there is no `HashSet::iter_mut` (removed in im 15.0) and
 no `HashSet::get` in im 15.1 or imbl 7; perennial adds neither.

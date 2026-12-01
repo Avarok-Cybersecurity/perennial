@@ -92,11 +92,12 @@ difference comes from [DESIGN.md](DESIGN.md), not 01: the `std` feature, on by d
 | [compat/hashset.md](compat/hashset.md) | 69 | 55 | 0 | 8 | 5 | 1 |
 | [compat/ordmap.md](compat/ordmap.md) | 129 | 109 | 0 | 13 | 4 | 3 |
 | [compat/ordset.md](compat/ordset.md) | 79 | 68 | 0 | 6 | 4 | 1 |
-| [compat/crate.md](compat/crate.md) | 70 | 28 | 10 | 27 | 0 | 5 |
+| [compat/crate.md](compat/crate.md) | 30 | 17 | 10 | 1 | 0 | 2 |
+| [compat/features.md](compat/features.md) | 40 | 11 | 0 | 26 | 0 | 3 |
 | **total** | **582** | **455** | **10** | **81** | **23** | **13** |
 
 Placement rules: a `From` conversion lives in the file of its target type; the `Generic*`
-structs, `shared_ptr`, macros, modules, features and pool types live in `crate.md`.
+structs, `shared_ptr`, macros and modules live in `crate.md`; features and pool types in `features.md`.
 
 Every item the spec lists is now decided in 01-interface.md; no row awaits a decision.
 

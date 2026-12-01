@@ -76,6 +76,7 @@ mainSelector = "main"
 "/docs/compat/ordmap/" = ["docs/compat/ordmap.md"]
 "/docs/compat/ordset/" = ["docs/compat/ordset.md"]
 "/docs/compat/crate/" = ["docs/compat/crate.md"]
+"/docs/compat/features/" = ["docs/compat/features.md"]
 
 # Cloudflare injects the Web Analytics beacon on avarok.net; admit it in the CSP instead of failing
 # on it (the choice geo.avarok.net makes on the same zone).

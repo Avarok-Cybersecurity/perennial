@@ -2,8 +2,8 @@
 
 Spec: `docs/spec/hashmap-1.md`, `docs/spec/hashmap-2.md`, `docs/spec/set-algebra.md`,
 `docs/spec/hashing.md`, `docs/spec/ordering-and-equality.md`. Legend and `01:` labels:
-[../COMPAT.md](../COMPAT.md). `GenericHashMap` and `HashMapPool` rows are in
-[crate.md](crate.md); `OrdMap: From<HashMap>` rows are in [ordmap.md](ordmap.md) (the target
+[../COMPAT.md](../COMPAT.md). `GenericHashMap` rows are in [crate.md](crate.md),
+`HashMapPool` rows in [features.md](features.md); `OrdMap: From<HashMap>` rows are in [ordmap.md](ordmap.md) (the target
 type's file owns a conversion).
 
 Lookup bounds follow im (`BK: Hash + Eq + ?Sized, K: Borrow<BK>`, 01:bounds); imbl's

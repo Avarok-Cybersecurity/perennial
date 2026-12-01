@@ -1,8 +1,8 @@
 # Compatibility: OrdSet
 
 Spec: `docs/spec/ordset.md`, `docs/spec/set-algebra.md`, `docs/spec/ordering-and-equality.md`.
-Legend and `01:` labels: [../COMPAT.md](../COMPAT.md). `GenericOrdSet` and `OrdSetPool` rows
-are in [crate.md](crate.md). `HashSet: From<OrdSet>` rows are in [hashset.md](hashset.md).
+Legend and `01:` labels: [../COMPAT.md](../COMPAT.md). `GenericOrdSet` rows are in
+[crate.md](crate.md), `OrdSetPool` rows in [features.md](features.md). `HashSet: From<OrdSet>` rows are in [hashset.md](hashset.md).
 
 ## Type and basics (`impl<A> OrdSet<A>`, no bounds)
 

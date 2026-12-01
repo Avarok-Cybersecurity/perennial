@@ -1,4 +1,4 @@
-//! COMPAT rows of docs/compat/crate.md for the pool types (feature `pool`): size-only
+//! COMPAT rows of docs/compat/features.md for the pool types (feature `pool`): size-only
 //! handles that record the sizes they were made with.
 #![cfg(feature = "pool")]
 
