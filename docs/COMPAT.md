@@ -31,7 +31,9 @@ and panic messages (exact strings where the spec records them). It does **not** 
 | `not provided: …` | perennial has no such item; reason given with its `01:` label |
 
 Columns: `im 15.1` (im and im-rc, with im-rc-only items marked), `imbl 7`, `perennial`, `status`,
-`test`. Tests follow `tests/compat_<collection>.rs::<item_snake_case>` for direct API rows and
+`test`. Tests follow `tests/compat_<collection>.rs::<item_snake_case>` (or a split file
+`tests/compat_<collection>_*.rs`; feature rows in `compat_<collection>_features.rs`) for direct
+API rows and
 `tests/differential/<collection>.rs` for behaviour covered by the model tests ([design/05-proof.md](design/05-proof.md)).
 
 ## Crate ↔ target
@@ -69,6 +71,10 @@ Labels for the rows of 01's section "Items decided after the first COMPAT pass":
 | `01:loose-bounds` | imbl's looser bounds | adopted: `Debug` bounds, generic `OrdSet::get_prev`/`get_next`, `FusedIterator` on `ordset::DiffIter`; every im program still compiles |
 | `01:pool-sizes` | pool sizes | accessors return the size given at construction, 0 without a pool; feature `refpool` is an alias of `pool` |
 | `01:features` | features | `serde`, `arbitrary`, `quickcheck`, `proptest`, `debug` in both crates; `rayon` only in `perennial` |
+| `01:no-inline` | Vector inline storage | no elements live in the struct: `is_inline` is true only when empty, and a small vector and its clone are `ptr_eq` |
+| `01:narrow-empty` | `Focus::narrow` / `FocusMut::narrow` empty ranges | accepted (an empty focus), as slices and imbl; ranges outside the view still panic with im's text |
+| `01:sort-clone-panic` | panicking `Clone` while sorting a shared Vector | the panic propagates and leaves that handle empty (memory-safe; the other handles keep their elements) |
+| `01:invariance` | variance of type parameters | every collection is invariant in its parameters (the node pointer is a generic associated type); im and imbl are covariant |
 
 Shape decisions referenced by `same` rows: `01:bounds` (im's `Borrow` lookups, `with_hasher`
 taking anything `Into<Ptr<S>>`, `hasher()` returning `&Ptr<S>`) and `01:generic` (`Generic*`
@@ -81,13 +87,13 @@ difference comes from [DESIGN.md](DESIGN.md), not 01: the `std` feature, on by d
 
 | file | rows | same | same (imbl) | differs | added (imbl API) | not provided |
 |---|---|---|---|---|---|---|
-| [compat/vector.md](compat/vector.md) | 122 | 106 | 0 | 8 | 6 | 2 |
+| [compat/vector.md](compat/vector.md) | 122 | 102 | 0 | 12 | 6 | 2 |
 | [compat/hashmap.md](compat/hashmap.md) | 113 | 93 | 0 | 15 | 4 | 1 |
 | [compat/hashset.md](compat/hashset.md) | 69 | 55 | 0 | 8 | 5 | 1 |
 | [compat/ordmap.md](compat/ordmap.md) | 129 | 109 | 0 | 13 | 4 | 3 |
 | [compat/ordset.md](compat/ordset.md) | 79 | 68 | 0 | 6 | 4 | 1 |
-| [compat/crate.md](compat/crate.md) | 69 | 28 | 10 | 26 | 0 | 5 |
-| **total** | **581** | **459** | **10** | **76** | **23** | **13** |
+| [compat/crate.md](compat/crate.md) | 70 | 28 | 10 | 27 | 0 | 5 |
+| **total** | **582** | **455** | **10** | **81** | **23** | **13** |
 
 Placement rules: a `From` conversion lives in the file of its target type; the `Generic*`
 structs, `shared_ptr`, macros, modules, features and pool types live in `crate.md`.

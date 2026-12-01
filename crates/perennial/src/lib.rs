@@ -4,6 +4,18 @@
 //! The aliases in this crate use [`Arc`](alloc::sync::Arc); the `perennial-rc` crate
 //! offers the same API on [`Rc`](alloc::rc::Rc). The `Generic*` types take the pointer
 //! kind as their last parameter, as imbl's do.
+//!
+//! # Variance
+//!
+//! The collections are invariant in their type parameters (the node pointer is a generic
+//! associated type), where im's and imbl's are covariant. A lifetime cannot be shortened by
+//! coercion; name the shorter lifetime when the collection is built instead:
+//!
+//! ```compile_fail
+//! fn shorten<'a>(v: perennial::Vector<&'static str>) -> perennial::Vector<&'a str> {
+//!     v
+//! }
+//! ```
 #![no_std]
 #![forbid(unsafe_code)]
 

@@ -15,13 +15,13 @@ Lookup bounds follow im (`BK: Hash + Eq + ?Sized, K: Borrow<BK>`, 01:bounds); im
 |---|---|---|---|---|---|
 | `HashMap<K, V, S = RandomState>` (type) | struct with hasher parameter | alias `HashMap<K, V>` only (no `S`) | alias of `GenericHashMap<K, V, S, P>` keeping `S = RandomState` (01:generic) | same | `tests/compat_hashmap.rs::hash_map_type` |
 | `new() -> Self` | fresh `RandomState` per map | as im | as im (needs feature `std`) | same | `tests/compat_hashmap.rs::new` |
-| `with_pool(pool: &HashMapPool<K, V>) -> Self` | im-rc `pool` | absent | size-only handle | differs: pool does not pool allocations (01:pools) | `tests/compat_hashmap.rs::with_pool` |
+| `with_pool(pool: &HashMapPool<K, V>) -> Self` | im-rc `pool` | absent | size-only handle | differs: pool does not pool allocations (01:pools) | `tests/compat_hashmap_features.rs::with_pool` (pending: needs a pool field in `GenericHashMap`) |
 | `unit(k: K, v: V) -> HashMap<K, V>` | one mapping | as im (returns generic type) | as im | same | `tests/compat_hashmap.rs::unit` |
 | `with_hasher<RS>(h: RS) -> Self` where `Rc<S>`/`Arc<S>: From<RS>` | accepts `S` or the pointer | takes `S` | accepts anything `Into<Ptr<S>>`, so both call forms compile (01:bounds) | same | `tests/compat_hashmap.rs::with_hasher` |
-| `with_pool_hasher<RS>(pool, h: RS) -> Self` | im-rc `pool` | absent | size-only handle | differs: pool does not pool allocations (01:pools) | `tests/compat_hashmap.rs::with_pool_hasher` |
+| `with_pool_hasher<RS>(pool, h: RS) -> Self` | im-rc `pool` | absent | size-only handle | differs: pool does not pool allocations (01:pools) | `tests/compat_hashmap_features.rs::with_pool_hasher` (pending: needs a pool field in `GenericHashMap`) |
 | `hasher(&self) -> &Rc<S>` / `&Arc<S>` | pointer to builder | returns `&S` | returns `&Ptr<S>` (01:bounds) | same | `tests/compat_hashmap.rs::hasher` |
 | `new_from<K1, V1>(&self) -> HashMap<K1, V1, S>` | empty map sharing the hasher instance | as im | as im | same | `tests/compat_hashmap.rs::new_from` |
-| `pool(&self) -> &HashMapPool<K, V>` | im-rc `pool`; size 0 if none | absent | size-only handle | differs: handle only (01:pools) | `tests/compat_hashmap.rs::pool` |
+| `pool(&self) -> &HashMapPool<K, V>` | im-rc `pool`; size 0 if none | absent | size-only handle | differs: handle only (01:pools) | `tests/compat_hashmap_features.rs::pool` (pending: needs a pool field in `GenericHashMap`) |
 
 ## Queries
 
@@ -155,10 +155,10 @@ Lookup bounds follow im (`BK: Hash + Eq + ?Sized, K: Borrow<BK>`, 01:bounds); im
 | `impl From<std::collections::HashMap<K, V>>` | | as im | as im | same | `tests/compat_hashmap.rs::impl_from_std_hash_map` |
 | `impl From<&std::collections::HashMap<K, V>>` | | as im | as im | same | `tests/compat_hashmap.rs::impl_from_std_hash_map_ref` |
 | `impl From<&HashMap<&K, &V, SA>> for HashMap<OK, OV, SB>` | owning copy via `ToOwned` | as im | as im | same | `tests/compat_hashmap.rs::impl_from_map_of_refs` |
-| `impl Serialize` (feature `serde`) | as a map, iteration order | as im | as im | same | `tests/compat_hashmap.rs::impl_serialize` |
-| `impl Deserialize` (feature `serde`) | from a map; duplicate keys: last wins | as im | as im | same | `tests/compat_hashmap.rs::impl_deserialize` |
-| `impl arbitrary::Arbitrary<'a>` (feature `arbitrary`) | yes | yes | yes | same | `tests/compat_hashmap.rs::impl_arbitrary` |
-| `impl quickcheck::Arbitrary` (feature `quickcheck`) | im only | yes | both crates (01:features) | same | `tests/compat_hashmap.rs::impl_quickcheck_arbitrary` |
+| `impl Serialize` (feature `serde`) | as a map, iteration order | as im | as im | same | `tests/compat_hashmap_features.rs::impl_serialize` |
+| `impl Deserialize` (feature `serde`) | from a map; duplicate keys: last wins | as im | as im | same | `tests/compat_hashmap_features.rs::impl_deserialize` |
+| `impl arbitrary::Arbitrary<'a>` (feature `arbitrary`) | yes | yes | yes | same | `tests/compat_hashmap_features.rs::impl_arbitrary` |
+| `impl quickcheck::Arbitrary` (feature `quickcheck`) | im only | yes | both crates (01:features) | same | `tests/compat_hashmap_features.rs::impl_quickcheck_arbitrary` |
 | `impl bincode::Encode / Decode` (feature `bincode`) | absent | yes | not provided | not provided: imbl-only, not in im's API; not in 0.1 (01:imbl-only) | — |
 | auto traits `Send` / `Sync` | im-rc neither; im when contents are | as im | `perennial-rc` neither; `perennial` when contents are | same | `tests/compat_hashmap.rs::auto_traits` |
 
