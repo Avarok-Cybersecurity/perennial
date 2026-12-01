@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 635" width="900" height="635" role="img" aria-label="OrdMap">
+<rect width="900" height="635" fill="#16131f"/>
+<g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<text x="20" y="30" font-size="18" font-weight="600" fill="#f1eefb">OrdMap</text>
+<text x="20" y="52" font-size="13" fill="#b9b2cf">ns per operation, n = 100,000, median of 5 processes, log scale, lower is better</text>
+<line x1="150.0" y1="64" x2="150.0" y2="595" stroke="#2e2a3b"/>
+<text x="150.0" y="611" font-size="11" text-anchor="middle" fill="#b9b2cf">0.10 ns</text>
+<line x1="310.0" y1="64" x2="310.0" y2="595" stroke="#2e2a3b"/>
+<text x="310.0" y="611" font-size="11" text-anchor="middle" fill="#b9b2cf">1.00 ns</text>
+<line x1="470.0" y1="64" x2="470.0" y2="595" stroke="#2e2a3b"/>
+<text x="470.0" y="611" font-size="11" text-anchor="middle" fill="#b9b2cf">10.0 ns</text>
+<line x1="630.0" y1="64" x2="630.0" y2="595" stroke="#2e2a3b"/>
+<text x="630.0" y="611" font-size="11" text-anchor="middle" fill="#b9b2cf">100 ns</text>
+<line x1="790.0" y1="64" x2="790.0" y2="595" stroke="#2e2a3b"/>
+<text x="790.0" y="611" font-size="11" text-anchor="middle" fill="#b9b2cf">1.00 µs</text>
+<text x="140" y="116.5" font-size="13" text-anchor="end" fill="#f1eefb">insert</text>
+<rect x="150" y="70" width="473.1" height="14" rx="2" fill="#fb7f91"/>
+<text x="629.1" y="81" font-size="11" fill="#b9b2cf">90.6 ns</text>
+<rect x="150" y="87" width="490.1" height="14" rx="2" fill="#8d88a3"/>
+<text x="646.1" y="98" font-size="11" fill="#b9b2cf">116 ns</text>
+<rect x="150" y="104" width="473.4" height="14" rx="2" fill="#9b87f5"/>
+<text x="629.4" y="115" font-size="11" fill="#b9b2cf">91.0 ns</text>
+<rect x="150" y="121" width="485.6" height="14" rx="2" fill="#5c5872"/>
+<text x="641.6" y="132" font-size="11" fill="#b9b2cf">108 ns</text>
+<rect x="150" y="138" width="465.5" height="14" rx="2" fill="#6cb7d9"/>
+<text x="621.5" y="149" font-size="11" fill="#b9b2cf">81.2 ns</text>
+<text x="140" y="219.5" font-size="13" text-anchor="end" fill="#f1eefb">lookup</text>
+<rect x="150" y="173" width="400.6" height="14" rx="2" fill="#fb7f91"/>
+<text x="556.6" y="184" font-size="11" fill="#b9b2cf">31.9 ns</text>
+<rect x="150" y="190" width="413.8" height="14" rx="2" fill="#8d88a3"/>
+<text x="569.8" y="201" font-size="11" fill="#b9b2cf">38.6 ns</text>
+<rect x="150" y="207" width="400.9" height="14" rx="2" fill="#9b87f5"/>
+<text x="556.9" y="218" font-size="11" fill="#b9b2cf">32.0 ns</text>
+<rect x="150" y="224" width="420.9" height="14" rx="2" fill="#5c5872"/>
+<text x="576.9" y="235" font-size="11" fill="#b9b2cf">42.7 ns</text>
+<rect x="150" y="241" width="455.2" height="14" rx="2" fill="#6cb7d9"/>
+<text x="611.2" y="252" font-size="11" fill="#b9b2cf">70.0 ns</text>
+<text x="140" y="322.5" font-size="13" text-anchor="end" fill="#f1eefb">remove</text>
+<rect x="150" y="276" width="480.9" height="14" rx="2" fill="#fb7f91"/>
+<text x="636.9" y="287" font-size="11" fill="#b9b2cf">101 ns</text>
+<rect x="150" y="293" width="489.4" height="14" rx="2" fill="#8d88a3"/>
+<text x="645.4" y="304" font-size="11" fill="#b9b2cf">114 ns</text>
+<rect x="150" y="310" width="480.3" height="14" rx="2" fill="#9b87f5"/>
+<text x="636.3" y="321" font-size="11" fill="#b9b2cf">100 ns</text>
+<rect x="150" y="327" width="488.8" height="14" rx="2" fill="#5c5872"/>
+<text x="644.8" y="338" font-size="11" fill="#b9b2cf">114 ns</text>
+<rect x="150" y="344" width="468.6" height="14" rx="2" fill="#6cb7d9"/>
+<text x="624.6" y="355" font-size="11" fill="#b9b2cf">84.9 ns</text>
+<text x="140" y="425.5" font-size="13" text-anchor="end" fill="#f1eefb">iterate</text>
+<rect x="150" y="379" width="151.4" height="14" rx="2" fill="#fb7f91"/>
+<text x="307.4" y="390" font-size="11" fill="#b9b2cf">0.88 ns</text>
+<rect x="150" y="396" width="219.4" height="14" rx="2" fill="#8d88a3"/>
+<text x="375.4" y="407" font-size="11" fill="#b9b2cf">2.35 ns</text>
+<rect x="150" y="413" width="152.1" height="14" rx="2" fill="#9b87f5"/>
+<text x="308.1" y="424" font-size="11" fill="#b9b2cf">0.89 ns</text>
+<rect x="150" y="430" width="228.6" height="14" rx="2" fill="#5c5872"/>
+<text x="384.6" y="441" font-size="11" fill="#b9b2cf">2.68 ns</text>
+<rect x="150" y="447" width="247.4" height="14" rx="2" fill="#6cb7d9"/>
+<text x="403.4" y="458" font-size="11" fill="#b9b2cf">3.52 ns</text>
+<text x="140" y="528.5" font-size="13" text-anchor="end" fill="#f1eefb">clone-mutate</text>
+<rect x="150" y="482" width="590.8" height="14" rx="2" fill="#fb7f91"/>
+<text x="746.8" y="493" font-size="11" fill="#b9b2cf">493 ns</text>
+<rect x="150" y="499" width="630.3" height="14" rx="2" fill="#8d88a3"/>
+<text x="786.3" y="510" font-size="11" fill="#b9b2cf">870 ns</text>
+<rect x="150" y="516" width="596.6" height="14" rx="2" fill="#9b87f5"/>
+<text x="752.6" y="527" font-size="11" fill="#b9b2cf">535 ns</text>
+<rect x="150" y="533" width="590.6" height="14" rx="2" fill="#5c5872"/>
+<text x="746.6" y="544" font-size="11" fill="#b9b2cf">491 ns</text>
+<rect x="150" y="621" width="10" height="10" rx="2" fill="#fb7f91"/>
+<text x="164" y="630" font-size="11" fill="#f1eefb">perennial-rc 0.1.0</text>
+<rect x="300" y="621" width="10" height="10" rx="2" fill="#8d88a3"/>
+<text x="314" y="630" font-size="11" fill="#f1eefb">im-rc 15.1.0</text>
+<rect x="450" y="621" width="10" height="10" rx="2" fill="#9b87f5"/>
+<text x="464" y="630" font-size="11" fill="#f1eefb">perennial 0.1.0</text>
+<rect x="600" y="621" width="10" height="10" rx="2" fill="#5c5872"/>
+<text x="614" y="630" font-size="11" fill="#f1eefb">imbl 7.0.2</text>
+<rect x="750" y="621" width="10" height="10" rx="2" fill="#6cb7d9"/>
+<text x="764" y="630" font-size="11" fill="#f1eefb">std</text>
+</g></svg>

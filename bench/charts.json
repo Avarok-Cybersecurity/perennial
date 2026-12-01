@@ -1,5 +1,5 @@
 {
-  "inputs": [],
+  "inputs": ["bench/results/2026-12-01-apple-m3-max.jsonl"],
   "n": 100000,
   "pairs": [
     { "ours": "perennial-rc", "theirs": "im-rc", "label": "Rc: perennial-rc vs im-rc 15.1.0" },

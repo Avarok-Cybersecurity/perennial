@@ -99,3 +99,14 @@ Placement rules: a `From` conversion lives in the file of its target type; the `
 structs, `shared_ptr`, macros, modules, features and pool types live in `crate.md`.
 
 Every item the spec lists is now decided in 01-interface.md; no row awaits a decision.
+
+## Other persistent collection crates
+
+| | perennial 0.1 | im / im-rc 15.1 | imbl 7.0.2 | rpds 1.2.1 |
+|---|---|---|---|---|
+| Licence | MIT OR Apache-2.0 | MPL-2.0+ | MPL-2.0+ | MIT |
+| Maintained | yes | no (RUSTSEC-2026-0250/-0248) | yes | yes |
+| Vector | RRB, O(log n) concat and split | RRB | RRB | no concat or split |
+| OrdMap | B+tree | B-tree | B+tree | red-black tree |
+| HashMap | CHAMP trie | HAMT | HAMT | HAMT |
+| Rc and Arc | two crates, one API | two crates | generic | generic |
