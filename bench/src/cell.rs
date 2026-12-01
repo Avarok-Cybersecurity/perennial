@@ -47,6 +47,11 @@ pub fn version(contender: &str) -> &'static str {
 
 fn prepare(family: &str, contender: &str, workload: &str, n: usize) -> Option<Prepare> {
     use std::collections as sc;
+    // Keeping every version of a std collection alive means one deep copy per version:
+    // gigabytes at n = 100,000. Not measured; the README says so.
+    if contender == "std" && workload == "clone-mutate" {
+        return None;
+    }
     match (family, contender) {
         ("ordmap", "perennial") => maps::workload::<perennial::OrdMap<u64, u64>>(workload, n),
         ("ordmap", "perennial-rc") => maps::workload::<perennial_rc::OrdMap<u64, u64>>(workload, n),
