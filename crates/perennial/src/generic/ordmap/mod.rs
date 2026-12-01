@@ -30,6 +30,7 @@ pub use diff::{DiffItem, DiffIter};
 pub(crate) use diff::{RawDiff, Side};
 pub use entry::{Entry, OccupiedEntry, VacantEntry};
 pub use iter::{Iter, Keys, RangedIter, Values};
+pub(crate) use node::second;
 
 /// A persistent map from `K` to `V`, sorted by key, generic over the pointer
 /// kind `P` that shares its nodes.

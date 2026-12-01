@@ -3,6 +3,7 @@
 use core::borrow::Borrow;
 
 use super::insert::insert_root;
+use super::node::second;
 use super::remove::remove_root;
 use super::seek::{entry_mut, ByIndex, ByKey, Seek};
 use super::GenericOrdMap;
@@ -76,7 +77,7 @@ impl<K: Ord + Clone, V: Clone, P: SharedPointerKind> GenericOrdMap<K, V, P> {
     /// Inserts `value` for `key`, returning the previous value. An existing
     /// equal key is replaced by `key` as well.
     pub fn insert(&mut self, key: K, value: V) -> Option<V> {
-        self.insert_entry(key, value).map(|(_, v)| v)
+        self.insert_entry(key, value).map(second)
     }
 
     /// Removes the entry for `key`, returning its value.
@@ -85,7 +86,7 @@ impl<K: Ord + Clone, V: Clone, P: SharedPointerKind> GenericOrdMap<K, V, P> {
         BK: Ord + ?Sized,
         K: Borrow<BK>,
     {
-        self.remove_with_key(key).map(|(_, v)| v)
+        self.remove_with_key(key).map(second)
     }
 
     /// Removes the entry for `key`, returning the stored key and value.

@@ -3,7 +3,7 @@
 use core::borrow::Borrow;
 
 use super::GenericOrdSet;
-use crate::generic::ordmap::{Merged, FOLD_RATIO};
+use crate::generic::ordmap::{second, Merged, FOLD_RATIO};
 use crate::shared_ptr::SharedPointerKind;
 
 impl<A: Ord + Clone, P: SharedPointerKind> GenericOrdSet<A, P> {
@@ -82,7 +82,9 @@ impl<A: Ord + Clone, P: SharedPointerKind> GenericOrdSet<A, P> {
         }
         let map = big.map.merge(small.map, |m| match m {
             Merged::Left(a, ()) | Merged::Right(a, ()) => Some((a, ())),
-            Merged::Both(_, (), from_small, ()) => Some((from_small, ())),
+            Merged::Both(from_big, (), from_small, ()) => {
+                Some((second((from_big, from_small)), ()))
+            }
         });
         GenericOrdSet { map }
     }
@@ -123,7 +125,7 @@ impl<A: Ord + Clone, P: SharedPointerKind> GenericOrdSet<A, P> {
     #[must_use]
     pub fn intersection(self, other: Self) -> Self {
         let map = self.map.merge(other.map, |m| match m {
-            Merged::Both(_, (), b, ()) => Some((b, ())),
+            Merged::Both(a, (), b, ()) => Some((second((a, b)), ())),
             _ => None,
         });
         GenericOrdSet { map }
@@ -148,6 +150,9 @@ impl<A: Ord + Clone, P: SharedPointerKind> GenericOrdSet<A, P> {
         A: Borrow<BA>,
     {
         let (left, found, right) = self.map.split_lookup(split);
+        // Dropped before the result is built, so a panicking element `Drop`
+        // unwinds through locals instead of leaking the returned halves.
+        drop(self);
         (
             GenericOrdSet { map: left },
             found.is_some(),

@@ -73,7 +73,11 @@ impl<K: Ord + Clone, V: Clone, P: SharedPointerKind> GenericOrdMap<K, V, P> {
         if other.len().saturating_mul(FOLD_RATIO) <= self.len() {
             for (k, b) in other {
                 let v = match self.remove_with_key(&k) {
-                    Some((k0, a)) => (k0, f(&k, a, b)),
+                    Some((k0, a)) => {
+                        let v = f(&k, a, b);
+                        drop(k);
+                        (k0, v)
+                    }
                     None => (k, b),
                 };
                 self.insert_entry(v.0, v.1);
@@ -92,7 +96,8 @@ impl<K: Ord + Clone, V: Clone, P: SharedPointerKind> GenericOrdMap<K, V, P> {
         }
         self.merge(other, |m| match m {
             Merged::Left(k, v) | Merged::Right(k, v) => Some((k, v)),
-            Merged::Both(k, a, _, b) => {
+            Merged::Both(k, a, k2, b) => {
+                drop(k2);
                 let v = f(&k, a, b);
                 Some((k, v))
             }
@@ -175,7 +180,10 @@ impl<K: Ord + Clone, V: Clone, P: SharedPointerKind> GenericOrdMap<K, V, P> {
     {
         self.merge(other, |m| match m {
             Merged::Left(k, v) | Merged::Right(k, v) => Some((k, v)),
-            Merged::Both(k, a, _, b) => f(&k, a, b).map(|v| (k, v)),
+            Merged::Both(k, a, k2, b) => {
+                drop(k2);
+                f(&k, a, b).map(|v| (k, v))
+            }
         })
     }
 
@@ -186,6 +194,7 @@ impl<K: Ord + Clone, V: Clone, P: SharedPointerKind> GenericOrdMap<K, V, P> {
             for (k, _) in other.iter() {
                 self.remove(k);
             }
+            drop(other);
             return self;
         }
         self.merge(other, |m| match m {
@@ -228,7 +237,8 @@ impl<K: Ord + Clone, V: Clone, P: SharedPointerKind> GenericOrdMap<K, V, P> {
         F: FnMut(&K, V, B) -> C,
     {
         self.merge(other, |m| match m {
-            Merged::Both(k, a, _, b) => {
+            Merged::Both(k, a, k2, b) => {
+                drop(k2);
                 let c = f(&k, a, b);
                 Some((k, c))
             }

@@ -78,6 +78,16 @@ impl<K: Clone, V: Clone, P: SharedPointerKind> Clone for Node<K, V, P> {
     }
 }
 
+/// The second part of a pair. The first part is dropped while the second is
+/// still an ordinary local, so a panicking `Drop` of the first cannot leak the
+/// second (a value in the return slot is not dropped when a destructor panics
+/// during the return).
+#[inline]
+pub(crate) fn second<A, B>((first, second): (A, B)) -> B {
+    drop(first);
+    second
+}
+
 /// Index of the child of `keys` whose range holds `key`.
 #[inline]
 pub(crate) fn route<K, BK>(keys: &[K], key: &BK) -> usize

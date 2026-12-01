@@ -2,7 +2,7 @@
 
 use alloc::vec::Vec;
 
-use super::node::{Branch, Child, Node, NodePtr, BRANCH_MAX, LEAF_MAX};
+use super::node::{second, Branch, Child, Node, NodePtr, BRANCH_MAX, LEAF_MAX};
 use crate::shared_ptr::SharedPointerKind;
 
 /// Sizes of `parts` groups that split `n` items as evenly as possible.
@@ -53,7 +53,7 @@ pub(crate) fn from_sorted<K: Clone, V, P: SharedPointerKind>(
         }
         level = next;
     }
-    level.pop().map(|(_, c)| c.node)
+    level.pop().map(|low_and_child| second(low_and_child).node)
 }
 
 /// Sorts `entries` by key, keeping the last of each run of equal keys, and

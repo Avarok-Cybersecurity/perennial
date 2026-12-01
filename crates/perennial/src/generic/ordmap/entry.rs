@@ -2,6 +2,7 @@
 
 use core::mem;
 
+use super::node::second;
 use super::seek::{ByIndex, ByKey};
 use super::GenericOrdMap;
 use crate::shared_ptr::SharedPointerKind;
@@ -124,12 +125,15 @@ impl<'a, K: Ord + Clone, V: Clone, P: SharedPointerKind> OccupiedEntry<'a, K, V,
 
     /// Removes the entry, returning its value.
     pub fn remove(self) -> V {
-        self.remove_entry().1
+        second(self.remove_entry())
     }
 
     /// Removes the entry, returning the stored key and value.
     pub fn remove_entry(self) -> (K, V) {
-        self.map.remove_with_key(&self.key).expect(PRESENT)
+        let OccupiedEntry { map, key } = self;
+        let entry = map.remove_with_key(&key).expect(PRESENT);
+        drop(key);
+        entry
     }
 }
 

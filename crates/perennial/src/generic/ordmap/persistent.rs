@@ -4,6 +4,7 @@ use core::borrow::Borrow;
 use core::ops::Bound;
 
 use super::build::from_sorted;
+use super::node::second;
 use super::{GenericOrdMap, Iter};
 use crate::shared_ptr::SharedPointerKind;
 
@@ -40,7 +41,7 @@ impl<K: Ord + Clone, V: Clone, P: SharedPointerKind> GenericOrdMap<K, V, P> {
         F: FnOnce(&K, V, V) -> V,
     {
         let new = match self.remove_with_key(&key) {
-            Some((_, old)) => f(&key, old, value),
+            Some(old) => f(&key, second(old), value),
             None => value,
         };
         self.insert(key, new);
@@ -55,7 +56,8 @@ impl<K: Ord + Clone, V: Clone, P: SharedPointerKind> GenericOrdMap<K, V, P> {
         F: FnOnce(&K, &V, V) -> V,
     {
         match self.remove_with_key(&key) {
-            Some((_, old)) => {
+            Some(old) => {
+                let old = second(old);
                 let new = f(&key, &old, value);
                 self.insert(key, new);
                 (Some(old), self)
@@ -101,7 +103,8 @@ impl<K: Ord + Clone, V: Clone, P: SharedPointerKind> GenericOrdMap<K, V, P> {
         BK: Ord + ?Sized,
         K: Borrow<BK>,
     {
-        self.extract_with_key(key).map(|(_, v, m)| (v, m))
+        self.extract_with_key(key)
+            .map(|(k, v, m)| second((k, (v, m))))
     }
 
     /// The stored key and value for `key` and a copy of the map without them.
@@ -161,7 +164,7 @@ impl<K: Ord + Clone, V: Clone, P: SharedPointerKind> GenericOrdMap<K, V, P> {
     #[must_use]
     pub fn without_min(&self) -> (Option<V>, Self) {
         let (e, m) = self.without_min_with_key();
-        (e.map(|(_, v)| v), m)
+        (e.map(second), m)
     }
 
     /// The smallest entry and a copy of the map without it.
@@ -176,7 +179,7 @@ impl<K: Ord + Clone, V: Clone, P: SharedPointerKind> GenericOrdMap<K, V, P> {
     #[must_use]
     pub fn without_max(&self) -> (Option<V>, Self) {
         let (e, m) = self.without_max_with_key();
-        (e.map(|(_, v)| v), m)
+        (e.map(second), m)
     }
 
     /// The largest entry and a copy of the map without it.
