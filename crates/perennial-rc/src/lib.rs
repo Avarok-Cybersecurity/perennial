@@ -10,7 +10,8 @@ extern crate alloc;
 #[doc(hidden)]
 pub use perennial::{__get_in, __map, __private, __set, __update_in, __vector};
 
-/// The shared-pointer kinds a collection can be built on; this crate's aliases use [`RcK`].
+/// The shared-pointer kinds a collection can be built on; this crate's aliases use
+/// [`RcK`](crate::shared_ptr::RcK).
 pub mod shared_ptr {
     pub use perennial::shared_ptr::{ArcK, RcK, SharedPointerKind};
 

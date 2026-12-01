@@ -18,8 +18,11 @@ use crate::generic::ordset::GenericOrdSet;
 use crate::generic::vector::GenericVector;
 use crate::shared_ptr::SharedPointerKind;
 
+/// A zero-sized stand-in for the types a visitor produces.
+type Marker<T> = PhantomData<fn() -> T>;
+
 /// A visitor that builds a collection `C` from a sequence of `A`.
-struct Collect<C, A>(PhantomData<fn() -> (C, A)>);
+struct Collect<C, A>(Marker<(C, A)>);
 
 impl<C, A> Collect<C, A> {
     fn new() -> Self {
@@ -48,7 +51,7 @@ where
 }
 
 /// The map-shaped counterpart of [`Collect`].
-struct CollectMap<C, K, V>(PhantomData<fn() -> (C, K, V)>);
+struct CollectMap<C, K, V>(Marker<(C, K, V)>);
 
 impl<'de, C, K, V> Visitor<'de> for CollectMap<C, K, V>
 where
