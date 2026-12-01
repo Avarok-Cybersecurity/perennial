@@ -1,0 +1,23 @@
+[package]
+name = "perennial-bench"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "Benchmark harness: one (contender, workload, n) cell per process, one JSON line out."
+license = "MIT OR Apache-2.0"
+
+# Its own workspace: the contenders below are benchmark baselines only and never part of
+# perennial's dependency graph.
+[workspace]
+
+[dependencies]
+perennial = { path = "../crates/perennial" }
+perennial-rc = { path = "../crates/perennial-rc" }
+imbl = "=7.0.2"
+im = "=15.1.0"
+im-rc = "=15.1.0"
+rpds = "=1.2.1"
+
+[profile.release]
+codegen-units = 1
+lto = "thin"

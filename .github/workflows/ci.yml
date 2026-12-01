@@ -90,7 +90,7 @@ jobs:
         with:
           toolchain: nightly
           components: miri
-      - run: cargo miri test -p perennial --lib --test 'advisories*'
+      - run: cargo miri test -p perennial --test 'advisories*'
 
   docs:
     name: rustdoc
