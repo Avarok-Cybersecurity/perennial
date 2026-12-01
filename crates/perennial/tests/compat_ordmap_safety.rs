@@ -62,7 +62,10 @@ fn map_ops() -> Vec<(&'static str, MapOp)> {
         }),
         ("entry", |m, n| {
             let v = m.entry(E::new(n | 1)).or_insert_with(|| E::new(n));
-            assert_eq!(v.key, n, "odd keys are vacant, so the new value is returned");
+            assert_eq!(
+                v.key, n,
+                "odd keys are vacant, so the new value is returned"
+            );
         }),
         ("without_min", |m, _| {
             let (v, rest) = m.without_min();
