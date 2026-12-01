@@ -1,0 +1,23 @@
+perennial is an independent implementation of persistent collections (a hash array
+mapped trie, a B+tree and a relaxed radix balanced vector) written from a clean-room
+behavioural specification (docs/spec/) and from the published algorithm literature:
+
+  * Bagwell, "Ideal Hash Trees" (2001)
+  * Steindorfer and Vinju, "Optimizing Hash-Array Mapped Tries for Fast and Lean
+    Immutable JVM Collections" (OOPSLA 2015)
+  * Bagwell and Rompf, "RRB-Trees: Efficient Immutable Vectors" (2011)
+  * Stucki, Rompf, Ureche and Bagwell, "RRB Vector: A Practical General Purpose
+    Immutable Sequence" (ICFP 2015)
+  * Bayer and McCreight, "Organization and Maintenance of Large Ordered Indexes" (1972)
+
+Its public API is compatible with the im, im-rc (15.1.0) and imbl (7.0.2) crates, which
+are licensed under MPL-2.0. No code, comments, tests or documentation text was taken from
+those crates or from any other copyleft project. The specification was written by a
+separate author from their public API documentation, READMEs, changelogs, RustSec
+advisories and black-box behaviour; the implementers worked from that specification only
+and never read the source of im, im-rc, imbl, sized-chunks, bitmaps, rpds or archery.
+
+im, im-rc and imbl are used as development-only dependencies, as black-box oracles in
+differential tests and as benchmark baselines. They are not part of any published build.
+
+The brand assets under assets/ are perennial's own.
