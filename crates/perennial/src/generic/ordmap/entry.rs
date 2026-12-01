@@ -86,7 +86,6 @@ impl<'a, K: Ord + Clone, V: Clone, P: SharedPointerKind> Entry<'a, K, V, P> {
     }
 
     /// Applies `f` to the value when the key is present.
-    #[must_use]
     pub fn and_modify<F: FnOnce(&mut V)>(mut self, f: F) -> Self {
         if let Entry::Occupied(e) = &mut self {
             f(e.get_mut());
