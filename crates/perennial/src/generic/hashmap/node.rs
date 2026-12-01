@@ -6,6 +6,7 @@ use alloc::vec::Vec;
 use core::borrow::Borrow;
 
 use super::bitmap::{bit, rank, BITS};
+use super::items::Order;
 use crate::shared_ptr::SharedPointerKind;
 
 /// A stored item that exposes the key it is hashed and compared by.
@@ -54,9 +55,11 @@ impl<A, P: SharedPointerKind> Clone for Child<A, P> {
 }
 
 /// One trie level: inline items for `datamap` slots, children for `nodemap` slots.
+/// Children are stored in slot order; items in arrival order, found through `order`.
 pub(crate) struct Branch<A, P: SharedPointerKind> {
     pub(crate) datamap: u32,
     pub(crate) nodemap: u32,
+    pub(crate) order: Order,
     pub(crate) items: Vec<Hashed<A>>,
     pub(crate) children: Vec<Child<A, P>>,
 }
@@ -66,6 +69,7 @@ impl<A: Clone, P: SharedPointerKind> Clone for Branch<A, P> {
         Branch {
             datamap: self.datamap,
             nodemap: self.nodemap,
+            order: self.order,
             items: self.items.clone(),
             children: self.children.clone(),
         }
@@ -78,6 +82,7 @@ impl<A, P: SharedPointerKind> Branch<A, P> {
         Branch {
             datamap: 0,
             nodemap: 0,
+            order: Order::IN_ORDER,
             items: Vec::new(),
             children: Vec::new(),
         }
@@ -96,7 +101,7 @@ impl<A: HashItem, P: SharedPointerKind> Branch<A, P> {
         loop {
             let bit = bit(hash, shift);
             if node.datamap & bit != 0 {
-                let slot = &node.items[rank(node.datamap, bit)];
+                let slot = node.item(rank(node.datamap, bit));
                 let hit = slot.hash == hash && slot.item.key().borrow() == key;
                 return hit.then_some(&slot.item);
             }
@@ -131,7 +136,7 @@ impl<A: HashItem + Clone, P: SharedPointerKind> Branch<A, P> {
         loop {
             let bit = bit(hash, shift);
             if node.datamap & bit != 0 {
-                let slot = &mut node.items[rank(node.datamap, bit)];
+                let slot = node.item_mut(rank(node.datamap, bit));
                 let hit = slot.hash == hash && slot.item.key().borrow() == key;
                 return hit.then_some(&mut slot.item);
             }

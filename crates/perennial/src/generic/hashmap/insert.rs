@@ -6,8 +6,13 @@ use alloc::vec::Vec;
 use core::mem;
 
 use super::bitmap::{bit, rank, BITS};
+use super::items::Order;
 use super::node::{Branch, Child, Collision, HashItem, Hashed};
 use crate::shared_ptr::SharedPointerKind;
+
+/// Item capacity of a freshly forked branch: most grow past two items soon, and growing
+/// a two-slot vector costs a reallocation.
+const FORK_ROOM: usize = 4;
 
 /// What already occupies the slot a new item lands in, when the two must be split apart.
 enum Occupant<A, P: SharedPointerKind> {
@@ -32,20 +37,23 @@ fn fork<A, P: SharedPointerKind>(shift: u32, old: Occupant<A, P>, new: Hashed<A>
         return Branch {
             datamap: 0,
             nodemap: old_bit,
+            order: Order::IN_ORDER,
             items: Vec::new(),
             children: vec![child],
         };
     }
     match old {
         Occupant::Item(old) => {
-            let items = if old_bit < new_bit {
-                vec![old, new]
+            let mut items = Vec::with_capacity(FORK_ROOM);
+            if old_bit < new_bit {
+                items.extend([old, new]);
             } else {
-                vec![new, old]
-            };
+                items.extend([new, old]);
+            }
             Branch {
                 datamap: old_bit | new_bit,
                 nodemap: 0,
+                order: Order::IN_ORDER,
                 items,
                 children: Vec::new(),
             }
@@ -53,6 +61,7 @@ fn fork<A, P: SharedPointerKind>(shift: u32, old: Occupant<A, P>, new: Hashed<A>
         Occupant::Bucket(_, child) => Branch {
             datamap: new_bit,
             nodemap: old_bit,
+            order: Order::IN_ORDER,
             items: vec![new],
             children: vec![child],
         },
@@ -80,7 +89,7 @@ impl<A: HashItem + Clone, P: SharedPointerKind> Branch<A, P> {
         let bit = bit(hash, shift);
         if self.datamap & bit != 0 {
             let at = rank(self.datamap, bit);
-            let slot = &mut self.items[at];
+            let slot = self.item_mut(at);
             if slot.hash == hash && slot.item.key() == item.key() {
                 return Some(if replace {
                     mem::replace(&mut slot.item, item)
@@ -88,7 +97,7 @@ impl<A: HashItem + Clone, P: SharedPointerKind> Branch<A, P> {
                     item
                 });
             }
-            let old = self.items.remove(at);
+            let old = self.take_item(at);
             self.datamap ^= bit;
             let child = if old.hash == hash {
                 let items = vec![old.item, item];
@@ -102,8 +111,7 @@ impl<A: HashItem + Clone, P: SharedPointerKind> Branch<A, P> {
             return None;
         }
         if self.nodemap & bit == 0 {
-            self.items
-                .insert(rank(self.datamap, bit), Hashed { hash, item });
+            self.put_item(rank(self.datamap, bit), Hashed { hash, item });
             self.datamap |= bit;
             return None;
         }

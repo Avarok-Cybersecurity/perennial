@@ -38,12 +38,12 @@ impl<A: HashItem + Clone, P: SharedPointerKind> Branch<A, P> {
         let bit = bit(hash, shift);
         if self.datamap & bit != 0 {
             let at = rank(self.datamap, bit);
-            let slot = &self.items[at];
+            let slot = self.item(at);
             if slot.hash != hash || slot.item.key().borrow() != key {
                 return None;
             }
             self.datamap ^= bit;
-            return Some(self.items.remove(at).item);
+            return Some(self.take_item(at).item);
         }
         if self.nodemap & bit == 0 {
             return None;
@@ -79,7 +79,7 @@ impl<A: HashItem + Clone, P: SharedPointerKind> Branch<A, P> {
             Some(Lift::Item(item)) => {
                 self.children.remove(at);
                 self.nodemap ^= bit;
-                self.items.insert(rank(self.datamap, bit), item);
+                self.put_item(rank(self.datamap, bit), item);
                 self.datamap |= bit;
             }
         }
