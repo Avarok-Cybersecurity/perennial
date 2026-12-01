@@ -6,6 +6,7 @@
 
 mod algebra;
 mod bitmap;
+mod children;
 mod convert;
 mod digest;
 mod drain;
@@ -16,6 +17,8 @@ mod iter;
 mod mutate;
 pub(crate) mod node;
 mod persist;
+#[cfg(feature = "pool")]
+mod pool;
 mod remove;
 mod traits;
 pub(crate) mod trie;
@@ -40,6 +43,8 @@ use walk::Walk;
 pub struct GenericHashMap<K, V, S, P: SharedPointerKind> {
     pub(crate) trie: Trie<(K, V), P>,
     pub(crate) hasher: P::Pointer<S>,
+    #[cfg(feature = "pool")]
+    pub(crate) pool: crate::feature::pool::HashMapPool<K, V>,
 }
 
 #[cfg(feature = "std")]
@@ -69,10 +74,7 @@ impl<K, V, S, P: SharedPointerKind> GenericHashMap<K, V, S, P> {
     where
         P::Pointer<S>: From<RS>,
     {
-        GenericHashMap {
-            trie: Trie::new(),
-            hasher: From::from(hasher),
-        }
+        Self::with_shared_hasher(From::from(hasher))
     }
 
     /// An empty map using an already shared hasher (works for any `P`).
@@ -80,6 +82,8 @@ impl<K, V, S, P: SharedPointerKind> GenericHashMap<K, V, S, P> {
         GenericHashMap {
             trie: Trie::new(),
             hasher,
+            #[cfg(feature = "pool")]
+            pool: Default::default(),
         }
     }
 
@@ -96,10 +100,7 @@ impl<K, V, S, P: SharedPointerKind> GenericHashMap<K, V, S, P> {
         K1: Hash + Eq + Clone,
         V1: Clone,
     {
-        GenericHashMap {
-            trie: Trie::new(),
-            hasher: self.hasher.clone(),
-        }
+        GenericHashMap::with_shared_hasher(self.hasher.clone())
     }
 
     /// True when the map holds no entries. O(1).

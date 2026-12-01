@@ -106,8 +106,7 @@ impl<A: HashItem + Clone, P: SharedPointerKind> Branch<A, P> {
                 let new = Hashed { hash, item };
                 Child::Branch(P::new(fork(shift + BITS, Occupant::Item(old), new)))
             };
-            self.children.insert(rank(self.nodemap, bit), child);
-            self.nodemap |= bit;
+            self.put_child(bit, child);
             return None;
         }
         if self.nodemap & bit == 0 {
@@ -115,18 +114,18 @@ impl<A: HashItem + Clone, P: SharedPointerKind> Branch<A, P> {
             self.datamap |= bit;
             return None;
         }
-        let at = rank(self.nodemap, bit);
-        let bucket_hash = match &mut self.children[at] {
+        let slot = self.child_mut(bit);
+        let bucket_hash = match slot {
             Child::Branch(b) => return P::make_mut(b).insert(hash, shift + BITS, item, replace),
             Child::Collision(c) if c.hash == hash => {
                 return insert_bucket(P::make_mut(c), item, replace)
             }
             Child::Collision(c) => c.hash,
         };
-        let bucket = self.children.remove(at);
+        let bucket = slot.clone();
         let new = Hashed { hash, item };
         let pushed = fork(shift + BITS, Occupant::Bucket(bucket_hash, bucket), new);
-        self.children.insert(at, Child::Branch(P::new(pushed)));
+        *slot = Child::Branch(P::new(pushed));
         None
     }
 }

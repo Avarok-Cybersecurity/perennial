@@ -1,11 +1,13 @@
 //! An unordered persistent set: the map's CHAMP trie with no values.
 //!
 //! Same structure, iteration-order rules and hasher rules as
-//! [`GenericHashMap`](crate::generic::hashmap::GenericHashMap).
+//! [`GenericHashMap`].
 
 mod algebra;
 mod convert;
 mod iter;
+#[cfg(feature = "pool")]
+mod pool;
 mod traits;
 
 use core::borrow::Borrow;

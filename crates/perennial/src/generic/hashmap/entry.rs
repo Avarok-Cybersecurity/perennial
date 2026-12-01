@@ -108,7 +108,6 @@ where
     }
 
     /// Runs `f` on the value if occupied.
-    #[must_use]
     pub fn and_modify<F>(self, f: F) -> Self
     where
         F: FnOnce(&mut V),
