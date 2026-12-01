@@ -1,0 +1,29 @@
+[package]
+name = "perennial"
+description = "Persistent collections for Rust: HashMap, HashSet, OrdMap, OrdSet and an RRB Vector with O(1) clone and structural sharing. API-compatible with im 15.1 (Arc flavour)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation = "https://docs.rs/perennial"
+readme = "../../README.md"
+keywords = ["persistent", "immutable", "data-structures", "hamt", "rrb"]
+categories = ["data-structures", "no-std"]
+
+[features]
+default = ["std"]
+std = []
+
+[dependencies]
+
+[dev-dependencies]
+proptest = "1"
+imbl = "=7.0.2"
+im = "=15.1.0"
+im-rc = "=15.1.0"
+
+[lints]
+workspace = true
