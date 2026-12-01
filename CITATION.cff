@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+type: software
+title: "perennial"
+abstract: >-
+  Persistent (immutable, structurally shared) collections for Rust: a hash array mapped trie
+  HashMap and HashSet, a B+tree OrdMap and OrdSet, and a relaxed radix balanced Vector with
+  O(log n) concatenation and splitting. O(1) clone; nodes are edited in place when uniquely
+  owned. API-compatible with im and im-rc 15.1 (Arc and Rc flavours) and with the shared API
+  of imbl 7. No unsafe code; no_std plus alloc.
+authors:
+  - family-names: "Braun"
+    given-names: "Thomas"
+version: "0.1.0"
+license: "MIT OR Apache-2.0"
+repository-code: "https://github.com/Avarok-Cybersecurity/perennial"
+url: "https://perennial.avarok.net"
+keywords:
+  - "persistent-data-structures"
+  - "immutable"
+  - "rust"
+  - "hamt"
+  - "rrb-vector"
+  - "b-tree"
+  - "im"
+  - "im-rc"
