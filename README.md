@@ -18,8 +18,8 @@ Apache-2.0, no `unsafe`.
 [![CI](https://img.shields.io/github/actions/workflow/status/Avarok-Cybersecurity/perennial/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/Avarok-Cybersecurity/perennial/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue?style=flat-square)](#license)
 [![MSRV](https://img.shields.io/badge/MSRV-1.85-6E59A5?style=flat-square)](#compatibility)
-[![drop-in](https://img.shields.io/badge/cargo%20suite-passing%20with%20perennial--rc-be123c?style=flat-square)](docs/COMPAT.md)
-[![speed](https://img.shields.io/badge/Vector%20concat-28.7%C3%97%20imbl%2C%2041.5%C3%97%20im--rc-be123c?style=flat-square)](#benchmarks)
+[![drop-in](https://img.shields.io/badge/drop--in-cargo's%20test%20suite%20passing-be123c?style=flat-square)](docs/COMPAT.md)
+[![speed](https://img.shields.io/badge/Vector%20concat-28.7%C3%97%20faster%20than%20imbl-be123c?style=flat-square)](#benchmarks)
 
 [Quick start](#quick-start) · [Migrating from im / im-rc](#migrating-from-im-im-rc-or-imbl) ·
 [Benchmarks](#benchmarks) · [Limits](#what-this-does-not-prove) · [FAQ](#questions-people-ask) · Website:
