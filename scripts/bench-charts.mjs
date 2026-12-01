@@ -29,11 +29,9 @@ for (const fam of config.families) {
     bars: series.map((s) => ({ series: s.id, value: cell(records, fam.id, s.id, w, n) })),
   }));
   const subtitle = `ns per operation, n = ${n.toLocaleString('en-US')}, median of ${R} processes, log scale, lower is better`;
-  let alt = '';
   for (const theme of ['light', 'dark']) {
     const chart = barChart({ title: `${fam.title}`, subtitle, groups, series, theme });
     outputs.set(`assets/bench-${fam.id}${theme === 'dark' ? '-dark' : ''}.svg`, chart.svg);
-    alt = chart.alt;
   }
   const seen = new Set();
   const cols = [];
@@ -57,7 +55,7 @@ for (const fam of config.families) {
       '',
       '<picture>',
       `  <source media="(prefers-color-scheme: dark)" srcset="assets/bench-${fam.id}-dark.svg">`,
-      `  <img src="assets/bench-${fam.id}.svg" alt="${fam.title}, ns per operation at n = ${n}: ${alt}" width="100%">`,
+      `  <img src="assets/bench-${fam.id}.svg" alt="${fam.title}: ns per operation at n = ${n}, as in the table below" width="100%">`,
       '</picture>',
       '',
       `| workload | ${header.join(' | ')} |`,

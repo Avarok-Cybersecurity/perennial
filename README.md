@@ -115,7 +115,7 @@ Machine: Apple M3 Max, 16 cores, 64 GB, Darwin 27.2.0 arm64, rustc 1.100.0 (0ef1
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/bench-vector-dark.svg">
-  <img src="assets/bench-vector.svg" alt="Vector, ns per operation at n = 100000: concat perennial-rc 0.1.0 278 ns; concat im-rc 15.1.0 11.5 µs; concat perennial 0.1.0 317 ns; concat imbl 7.0.2 9.09 µs; concat std 33.8 ns; split-join perennial-rc 0.1.0 1.39 µs; split-join im-rc 15.1.0 22.4 µs; split-join perennial 0.1.0 1.42 µs; split-join imbl 7.0.2 20.2 µs; split-join std 10.7 µs; index-seq perennial-rc 0.1.0 2.80 ns; index-seq im-rc 15.1.0 6.85 ns; index-seq perennial 0.1.0 2.78 ns; index-seq imbl 7.0.2 5.83 ns; index-seq std 0.07 ns; index-random perennial-rc 0.1.0 2.72 ns; index-random im-rc 15.1.0 7.00 ns; index-random perennial 0.1.0 2.72 ns; index-random imbl 7.0.2 7.25 ns; index-random std 0.66 ns; push-back perennial-rc 0.1.0 2.28 ns; push-back im-rc 15.1.0 2.98 ns; push-back perennial 0.1.0 2.77 ns; push-back imbl 7.0.2 5.25 ns; push-back std 1.53 ns; iterate perennial-rc 0.1.0 0.15 ns; iterate im-rc 15.1.0 0.87 ns; iterate perennial 0.1.0 0.15 ns; iterate imbl 7.0.2 0.86 ns; iterate std 0.08 ns" width="100%">
+  <img src="assets/bench-vector.svg" alt="Vector: ns per operation at n = 100000, as in the table below" width="100%">
 </picture>
 
 | workload | perennial-rc 0.1.0 | im-rc 15.1.0 | im-rc ÷ perennial-rc | perennial 0.1.0 | imbl 7.0.2 | imbl ÷ perennial | im 15.1.0 | im ÷ perennial | std |
@@ -131,7 +131,7 @@ Machine: Apple M3 Max, 16 cores, 64 GB, Darwin 27.2.0 arm64, rustc 1.100.0 (0ef1
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/bench-hashmap-dark.svg">
-  <img src="assets/bench-hashmap.svg" alt="HashMap, ns per operation at n = 100000: insert perennial-rc 0.1.0 68.6 ns; insert im-rc 15.1.0 89.6 ns; insert perennial 0.1.0 68.1 ns; insert imbl 7.0.2 52.1 ns; insert std 36.5 ns; lookup perennial-rc 0.1.0 27.1 ns; lookup im-rc 15.1.0 23.4 ns; lookup perennial 0.1.0 27.1 ns; lookup imbl 7.0.2 17.3 ns; lookup std 9.66 ns; remove perennial-rc 0.1.0 92.2 ns; remove im-rc 15.1.0 136 ns; remove perennial 0.1.0 93.5 ns; remove imbl 7.0.2 72.5 ns; remove std 18.5 ns; iterate perennial-rc 0.1.0 3.94 ns; iterate im-rc 15.1.0 33.1 ns; iterate perennial 0.1.0 4.00 ns; iterate imbl 7.0.2 6.37 ns; iterate std 1.33 ns; clone-mutate perennial-rc 0.1.0 777 ns; clone-mutate im-rc 15.1.0 1.47 µs; clone-mutate perennial 0.1.0 798 ns; clone-mutate imbl 7.0.2 1.00 µs" width="100%">
+  <img src="assets/bench-hashmap.svg" alt="HashMap: ns per operation at n = 100000, as in the table below" width="100%">
 </picture>
 
 | workload | perennial-rc 0.1.0 | im-rc 15.1.0 | im-rc ÷ perennial-rc | perennial 0.1.0 | imbl 7.0.2 | imbl ÷ perennial | im 15.1.0 | im ÷ perennial | std |
@@ -146,7 +146,7 @@ Machine: Apple M3 Max, 16 cores, 64 GB, Darwin 27.2.0 arm64, rustc 1.100.0 (0ef1
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/bench-ordmap-dark.svg">
-  <img src="assets/bench-ordmap.svg" alt="OrdMap, ns per operation at n = 100000: insert perennial-rc 0.1.0 90.6 ns; insert im-rc 15.1.0 116 ns; insert perennial 0.1.0 91.0 ns; insert imbl 7.0.2 108 ns; insert std 81.2 ns; lookup perennial-rc 0.1.0 31.9 ns; lookup im-rc 15.1.0 38.6 ns; lookup perennial 0.1.0 32.0 ns; lookup imbl 7.0.2 42.7 ns; lookup std 70.0 ns; remove perennial-rc 0.1.0 101 ns; remove im-rc 15.1.0 114 ns; remove perennial 0.1.0 100 ns; remove imbl 7.0.2 114 ns; remove std 84.9 ns; iterate perennial-rc 0.1.0 0.88 ns; iterate im-rc 15.1.0 2.35 ns; iterate perennial 0.1.0 0.89 ns; iterate imbl 7.0.2 2.68 ns; iterate std 3.52 ns; clone-mutate perennial-rc 0.1.0 493 ns; clone-mutate im-rc 15.1.0 870 ns; clone-mutate perennial 0.1.0 535 ns; clone-mutate imbl 7.0.2 491 ns" width="100%">
+  <img src="assets/bench-ordmap.svg" alt="OrdMap: ns per operation at n = 100000, as in the table below" width="100%">
 </picture>
 
 | workload | perennial-rc 0.1.0 | im-rc 15.1.0 | im-rc ÷ perennial-rc | perennial 0.1.0 | imbl 7.0.2 | imbl ÷ perennial | im 15.1.0 | im ÷ perennial | std |
@@ -161,7 +161,7 @@ Machine: Apple M3 Max, 16 cores, 64 GB, Darwin 27.2.0 arm64, rustc 1.100.0 (0ef1
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/bench-resolver-dark.svg">
-  <img src="assets/bench-resolver.svg" alt="Resolver trace (OrdSet + HashMap), ns per operation at n = 100000: backtrack perennial-rc 0.1.0 339 ns; backtrack im-rc 15.1.0 494 ns; backtrack perennial 0.1.0 340 ns; backtrack imbl 7.0.2 391 ns; backtrack std 15.2 µs" width="100%">
+  <img src="assets/bench-resolver.svg" alt="Resolver trace (OrdSet + HashMap): ns per operation at n = 100000, as in the table below" width="100%">
 </picture>
 
 | workload | perennial-rc 0.1.0 | im-rc 15.1.0 | im-rc ÷ perennial-rc | perennial 0.1.0 | imbl 7.0.2 | imbl ÷ perennial | im 15.1.0 | im ÷ perennial | std |
