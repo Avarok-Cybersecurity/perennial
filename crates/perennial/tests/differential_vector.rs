@@ -18,6 +18,8 @@ struct All {
     arc: GenericVector<i32, ArcK>,
     imbl: imbl::Vector<i32>,
     imrc: im_rc::Vector<i32>,
+    /// Set when im-rc panicked inside the last step; it is rebuilt from the model.
+    imrc_poisoned: bool,
     model: Vec<i32>,
 }
 
@@ -203,11 +205,16 @@ proptest! {
             arc: (0..start as i32).collect(),
             imbl: (0..start as i32).collect(),
             imrc: (0..start as i32).collect(),
+            imrc_poisoned: false,
             model: (0..start as i32).collect(),
         };
         for op in ops {
             s.apply(op);
             s.check();
+            if s.imrc_poisoned {
+                s.imrc = s.model.iter().copied().collect();
+                s.imrc_poisoned = false;
+            }
         }
     }
 }

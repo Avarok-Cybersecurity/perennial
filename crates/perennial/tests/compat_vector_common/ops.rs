@@ -72,9 +72,14 @@ macro_rules! each {
             let $v = &mut $s.imbl;
             $body;
         }
-        {
+        // im-rc 15.1.0 can trip its own debug assertion (compat_vector_oracles.rs); the model
+        // test then rebuilds it from the model instead of failing on the oracle.
+        if !$s.imrc_poisoned {
             let $v = &mut $s.imrc;
-            $body;
+            let ran = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                $body;
+            }));
+            $s.imrc_poisoned = ran.is_err();
         }
     }};
 }
@@ -96,9 +101,12 @@ macro_rules! agree {
             let $v = &mut $s.imbl;
             assert_eq!($body, want, "imbl");
         }
-        {
+        if !$s.imrc_poisoned {
             let $v = &mut $s.imrc;
-            assert_eq!($body, want, "im-rc");
+            match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| $body)) {
+                Ok(got) => assert_eq!(got, want, "im-rc"),
+                Err(_) => $s.imrc_poisoned = true,
+            }
         }
     }};
 }
