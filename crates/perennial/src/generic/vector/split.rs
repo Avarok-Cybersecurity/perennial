@@ -67,7 +67,7 @@ fn split_node<A: Clone, P: SharedPointerKind>(
             Node::Branch(b) => {
                 let (j, sub) = b.locate(at, height);
                 let sizes = halve_sizes(b, j, sub, at, height);
-                let (left, right) = (b.kids[..j].to_vec(), b.kids[j + 1..].to_vec());
+                let (left, right) = (room_for(&b.kids[..j]), room_for(&b.kids[j + 1..]));
                 let child = b.kids[j].clone();
                 rejoin::<A, P>(
                     left,
@@ -84,6 +84,13 @@ fn split_node<A: Clone, P: SharedPointerKind>(
             }
         },
     }
+}
+
+/// A copy of `kids` with room for the one half-child `rejoin` adds.
+fn room_for<T: Clone>(kids: &[T]) -> Vec<T> {
+    let mut v = Vec::with_capacity(kids.len() + 1);
+    v.extend_from_slice(kids);
+    v
 }
 
 type Sizes = (Option<Vec<usize>>, Option<Vec<usize>>);
