@@ -1,4 +1,5 @@
-//! Feature-gated COMPAT rows of docs/compat/hashmap.md: serde, arbitrary, quickcheck, pool.
+//! Feature-gated COMPAT rows of docs/compat/hashmap.md and hashmap-types.md:
+//! serde, arbitrary, quickcheck, pool.
 #![allow(unused_imports)]
 
 mod compat_feature_support;

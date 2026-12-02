@@ -1,4 +1,4 @@
-//! COMPAT rows of docs/compat/ordmap.md: `From` conversions.
+//! COMPAT rows of docs/compat/ordmap-types.md: `From` conversions.
 
 #[macro_use]
 mod compat_ordmap_support;

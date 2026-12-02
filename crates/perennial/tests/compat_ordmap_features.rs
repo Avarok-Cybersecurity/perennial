@@ -1,4 +1,5 @@
-//! Feature-gated COMPAT rows of docs/compat/ordmap.md: serde, arbitrary, quickcheck, pool.
+//! Feature-gated COMPAT rows of docs/compat/ordmap.md and ordmap-types.md:
+//! serde, arbitrary, quickcheck, pool.
 #![allow(unused_imports)]
 
 mod compat_feature_support;

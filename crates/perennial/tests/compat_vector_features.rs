@@ -1,4 +1,5 @@
-//! Feature-gated COMPAT rows of docs/compat/vector.md: serde, arbitrary, quickcheck, rayon
+//! Feature-gated COMPAT rows of docs/compat/vector.md and vector-types.md:
+//! serde, arbitrary, quickcheck, rayon
 //! and pool.
 #![allow(unused_imports)]
 

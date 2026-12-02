@@ -1,4 +1,4 @@
-//! COMPAT rows of docs/compat/ordmap.md: diff and iterator types, trait impls,
+//! COMPAT rows of docs/compat/ordmap-types.md: diff and iterator types, trait impls,
 //! conversions and auto traits.
 
 #[macro_use]

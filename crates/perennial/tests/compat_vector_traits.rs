@@ -1,4 +1,4 @@
-//! COMPAT rows of docs/compat/vector.md: iterator types and trait implementations.
+//! COMPAT rows of docs/compat/vector-types.md: iterator types and trait implementations.
 
 mod compat_vector_common;
 use compat_vector_common::*;

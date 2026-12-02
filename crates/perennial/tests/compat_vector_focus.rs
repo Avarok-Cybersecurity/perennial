@@ -1,4 +1,4 @@
-//! COMPAT rows of docs/compat/vector.md: `Focus` and `FocusMut`.
+//! COMPAT rows of docs/compat/vector-types.md: `Focus` and `FocusMut`.
 
 mod compat_vector_common;
 use compat_vector_common::*;

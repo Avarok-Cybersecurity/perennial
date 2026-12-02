@@ -1,4 +1,4 @@
-// Vector: trait implementations (docs/compat/vector.md "Trait implementations").
+// Vector: trait implementations (docs/compat/vector-types.md "Trait implementations").
 
 fn vector_traits() {
     let v: cut::Vector<i32> = cut::vector![10, 20, 30];

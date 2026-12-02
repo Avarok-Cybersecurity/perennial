@@ -87,16 +87,20 @@ difference comes from [DESIGN.md](DESIGN.md), not 01: the `std` feature, on by d
 
 | file | rows | same | same (imbl) | differs | added (imbl API) | not provided |
 |---|---|---|---|---|---|---|
-| [compat/vector.md](compat/vector.md) | 122 | 102 | 0 | 12 | 6 | 2 |
-| [compat/hashmap.md](compat/hashmap.md) | 113 | 93 | 0 | 15 | 4 | 1 |
+| [compat/vector.md](compat/vector.md) | 53 | 42 | 0 | 8 | 2 | 1 |
+| [compat/vector-types.md](compat/vector-types.md) | 69 | 60 | 0 | 4 | 4 | 1 |
+| [compat/hashmap.md](compat/hashmap.md) | 55 | 45 | 0 | 9 | 1 | 0 |
+| [compat/hashmap-types.md](compat/hashmap-types.md) | 58 | 48 | 0 | 6 | 3 | 1 |
 | [compat/hashset.md](compat/hashset.md) | 69 | 55 | 0 | 8 | 5 | 1 |
-| [compat/ordmap.md](compat/ordmap.md) | 129 | 109 | 0 | 13 | 4 | 3 |
+| [compat/ordmap.md](compat/ordmap.md) | 65 | 55 | 0 | 9 | 1 | 0 |
+| [compat/ordmap-types.md](compat/ordmap-types.md) | 64 | 54 | 0 | 4 | 3 | 3 |
 | [compat/ordset.md](compat/ordset.md) | 79 | 68 | 0 | 6 | 4 | 1 |
 | [compat/crate.md](compat/crate.md) | 30 | 17 | 10 | 1 | 0 | 2 |
 | [compat/features.md](compat/features.md) | 40 | 11 | 0 | 26 | 0 | 3 |
 | **total** | **582** | **455** | **10** | **81** | **23** | **13** |
 
-Placement rules: a `From` conversion lives in the file of its target type; the `Generic*`
+Placement rules: a `From` conversion lives in the file of its target type (the `-types` page
+for Vector, HashMap and OrdMap, with the trait implementations); the `Generic*`
 structs, `shared_ptr`, macros and modules live in `crate.md`; features and pool types in `features.md`.
 
 Every item the spec lists is now decided in 01-interface.md; no row awaits a decision.

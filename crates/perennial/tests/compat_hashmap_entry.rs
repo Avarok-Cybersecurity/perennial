@@ -1,4 +1,4 @@
-//! docs/compat/hashmap.md: entry API and iterator-type rows.
+//! docs/compat/hashmap-types.md: entry API and iterator-type rows.
 #[path = "compat_hashmap_support.rs"]
 mod support;
 
