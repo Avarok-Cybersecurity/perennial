@@ -19,7 +19,7 @@ light = "#be123c"
 dark = "#fb7f91"
 
 [hero]
-headline = "A drop-in replacement for {replaces.name}, with Vector concatenation {stat1} faster than imbl."
+headline = "A drop-in for {replaces.name}. Vector concat {stat1} faster than imbl."
 lede = "Persistent HashMap, HashSet, OrdMap, OrdSet and Vector for Rust with O(1) clone, under the same paths and signatures as im and im-rc 15.1. cargo's own test suite passes with perennial-rc in place of im-rc. MIT OR Apache-2.0, no unsafe."
 actions = [
   { label = "Get started", href = "/#quick-start" },

@@ -227,18 +227,18 @@ imbl and 41.5× faster than im-rc, split-and-rejoin 14×–16× and indexing abo
 operation except clone-then-mutate against imbl (a tie). HashMap is faster than im-rc except on lookup, and slower
 than imbl on insert, lookup and remove. The numbers are in [Benchmarks](#benchmarks).
 
-**Can I use it in a commercial or closed-source project?** Yes. It is MIT OR Apache-2.0, at your option, and depends
-on nothing copyleft.
+**Can I use it in a commercial or closed-source project?** Yes, because perennial is licensed MIT OR Apache-2.0 at
+your option. It depends on no copyleft crate, so nothing in its dependency tree places obligations on your own code.
 
-**How do I migrate from im?** Change `im = "15.1"` to `im = { package = "perennial", version = "0.1" }`. For im-rc use
-`perennial-rc`.
+**How do I migrate from im?** Change `im = "15.1"` to `im = { package = "perennial", version = "0.1" }` in Cargo.toml.
+For im-rc, rename it to `perennial-rc` the same way; no `use` line or call site in your code has to change.
 
-**Does it fix the im and sized-chunks advisories?** It shares no code with them. The bug classes are tested: an OrdSet
-of Strings (RUSTSEC-2023-0126) and panicking `Clone`/`Ord`/`Hash`/`Drop` elements during mutation (RUSTSEC-2026-0255)
-run under Miri in CI.
+**Does it fix the im and sized-chunks advisories?** It shares no code with im, im-rc or sized-chunks, so their unsound
+code paths are not present. The bug classes are still tested: an OrdSet of Strings (RUSTSEC-2023-0126) and panicking
+`Clone`/`Ord`/`Hash`/`Drop` elements during every mutation (RUSTSEC-2026-0255) run under Miri in CI.
 
-**Why not std's collections?** Use them when nothing is shared: they are faster. Persistent collections pay off when
-you keep many versions, clone often or share across threads.
+**Why not std's collections?** Use std's collections when nothing is shared, because they are faster per operation.
+Persistent collections pay off when you keep many versions, clone often, undo changes or share data across threads.
 
 ## License
 
