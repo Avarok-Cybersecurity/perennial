@@ -1,4 +1,4 @@
-//! COMPAT rows of docs/compat/ordmap.md: the entry API.
+//! COMPAT rows of docs/compat/ordmap-types.md: the entry API.
 
 #[macro_use]
 mod compat_ordmap_support;

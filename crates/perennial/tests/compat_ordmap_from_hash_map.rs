@@ -1,4 +1,4 @@
-//! COMPAT rows of docs/compat/ordmap.md that convert from the crate's HashMap.
+//! COMPAT rows of docs/compat/ordmap-types.md that convert from the crate's HashMap.
 
 use perennial::shared_ptr::RcK;
 use perennial::{hashmap, GenericHashMap, GenericOrdMap, OrdMap};

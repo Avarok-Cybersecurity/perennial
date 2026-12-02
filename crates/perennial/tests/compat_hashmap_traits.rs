@@ -1,4 +1,4 @@
-//! docs/compat/hashmap.md: trait-implementation and conversion rows.
+//! docs/compat/hashmap-types.md: trait-implementation and conversion rows.
 #[path = "compat_hashmap_support.rs"]
 mod support;
 
