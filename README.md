@@ -1,8 +1,7 @@
 <div align="center">
 
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="assets/mark-ondark.svg"> <img src="assets/mark.svg"
-alt="perennial" height="72">
+<source media="(prefers-color-scheme: dark)" srcset="assets/mark-ondark.svg"> <img src="assets/mark.svg" alt="perennial" height="72">
 </picture>
 
 # perennial
@@ -21,15 +20,14 @@ Apache-2.0, no `unsafe`.
 [![drop-in](https://img.shields.io/badge/drop--in-cargo's%20test%20suite%20passing-be123c?style=flat-square)](docs/COMPAT.md)
 [![speed](https://img.shields.io/badge/Vector%20concat-28.7%C3%97%20faster%20than%20imbl-be123c?style=flat-square)](#benchmarks)
 
-[Quick start](#quick-start) · [Migrating from im / im-rc](#migrating-from-im-im-rc-or-imbl) ·
-[Benchmarks](#benchmarks) · [Limits](#what-this-does-not-prove) · [FAQ](#questions-people-ask) · Website:
-[perennial.avarok.net](https://perennial.avarok.net)
+[Quick start](#quick-start) · [Migrating from im / im-rc](#migrating-from-im-im-rc-or-imbl) · [Benchmarks](#benchmarks) ·
+[Limits](#what-this-does-not-prove) · [FAQ](#questions-people-ask) · Website: [perennial.avarok.net](https://perennial.avarok.net)
 
 </div>
 
 ---
 
-**Status.** Version 0.1.0, not yet on crates.io.
+**Status.** Version 0.1.0, published on [crates.io](https://crates.io/crates/perennial).
 
 **What it is.** perennial is a set of persistent (immutable, structurally shared) collections for Rust. Cloning any of
 them is one reference-count increment; changing a clone copies only the nodes on the path it touches, and a node owned
@@ -172,10 +170,9 @@ Machine: Apple M3 Max, 16 cores, 64 GB, Darwin 27.2.0 arm64, rustc 1.100.0 (0ef1
 
 Workloads: `insert`, `lookup`, `remove` (per key, shuffled u64), `iterate` (per element), `clone-mutate` (per insert:
 clone, 10 inserts, every version kept alive), `push-back` and `index-*` (per element), `concat` (per append: 1,000
-vectors appended in turn), `split-join` (per round: split at a random point and append back, 1,000 rounds),
-`backtrack` (per step of a resolver-shaped trace: OrdSet priority queue, HashMap activations, a clone of both every 4
-steps and a restore every 16). Method: [docs/design/06-bench.md](docs/design/06-bench.md). Reproduce: `node
-bench/drive.mjs`.
+vectors appended in turn), `split-join` (per round: split at a random point and append back, 1,000 rounds), `backtrack`
+(per step of a resolver-shaped trace: OrdSet priority queue, HashMap activations, a clone of both every 4 steps and a
+restore every 16). Method: [docs/design/06-bench.md](docs/design/06-bench.md). Reproduce: `node bench/drive.mjs`.
 
 ## What this does not prove
 
@@ -242,8 +239,12 @@ Persistent collections pay off when you keep many versions, clone often, undo ch
 
 ## License
 
-Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or [MIT license](LICENSE-MIT) at your option.
-Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in perennial by you, as
-defined in the Apache-2.0 license, shall be dual licensed as above, without any additional terms or conditions. See
-[NOTICE](NOTICE) for how it was written, [CONTRIBUTING.md](CONTRIBUTING.md) (clean-room rules apply) and
-[SECURITY.md](SECURITY.md) for private reports.
+Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or [MIT license](LICENSE-MIT) at your option. Unless you
+explicitly state otherwise, any contribution intentionally submitted for inclusion in perennial by you, as defined in the
+Apache-2.0 license, shall be dual licensed as above, without any additional terms or conditions. See [NOTICE](NOTICE) for how it
+was written, [CONTRIBUTING.md](CONTRIBUTING.md) (clean-room rules apply) and [SECURITY.md](SECURITY.md) for private reports.
+
+---
+Enjoy superior, free, open-source, non-GPL licensed software? Consider following Thomas Braun
+([GitHub](https://github.com/tbraun96) ◆ [thomaspbraun.com](https://thomaspbraun.com) ◆ [LinkedIn](https://linkedin.com/in/tpbraun) ◆ [Medium Blog](https://blog.thomaspbraun.com/)).
+Here's a list of more software: [heic-rs](https://heic-rs.avarok.net) (HEIC codec) ◆ [vortex](https://vortex.avarok.net) (worker pool) ◆ [glance](https://glance.avarok.net) (accessibility checker)
