@@ -66,7 +66,7 @@ Feature pages: `https://docs.rs/crate/im-rc/15.1.0/features`,
 - GitHub issue bodil/im-rs#207 (title and body via `gh api repos/bodil/im-rs/issues/207`): a user
   report with a 3-line reproduction and Miri output; used only for the trigger pattern.
 
-## Black-box experiments (spec author's private lab, `/Users/nologik/avarok/perennial-speclab`)
+## Black-box experiments (the spec author's private lab, outside the repository)
 
 Toolchains: stable rustc 1.100.0 (2026-11-09); nightly with Miri 0.1.0 (2026-08-23).
 Dependencies: `im-rc = "=15.1.0"`, `im = "=15.1.0"`, `imbl = "=7.0.2"` (each with `serde`),
