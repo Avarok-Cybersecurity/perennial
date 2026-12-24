@@ -1,8 +1,8 @@
 # Security advisories and the negative tests they imply
 
-Texts summarised in the spec agent's own words from rustsec.org (accessed 2026-12-01). For each,
+Texts summarised in the spec author's own words from rustsec.org (accessed 2026-12-01). For each,
 a black-box recipe that perennial's negative tests must show is safe (no UB under Miri, no
-double drop, no use-after-free, no abort), plus what the spec agent actually reproduced.
+double drop, no use-after-free, no abort), plus what the spec author actually reproduced.
 
 Test harness used for the recipes (describe, do not copy): an element type `E` carrying a
 unique serial number per instance (fresh on `new` and on every `clone`); a per-thread table
@@ -67,7 +67,7 @@ positions 63, 64, 127, 128):
 7. The same operations on a *shared* collection (clone first, then mutate one copy), so that
    copy-on-write paths are exercised.
 
-What the spec agent observed with im-rc 15.1.0 and imbl 7.0.2 (programs `e09_panic_safety`,
+What the spec author observed with im-rc 15.1.0 and imbl 7.0.2 (programs `e09_panic_safety`,
 native n = 5 and 300; Miri tree-borrows n = 5 and 140): **no double drop was detected** through
 the public collection API in any of recipes 1–6 — the vulnerable chunk methods were not reached
 by these call paths (or the panic propagated before bookkeeping mattered). HashMap `clear()` with

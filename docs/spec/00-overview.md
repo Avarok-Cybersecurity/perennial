@@ -1,6 +1,6 @@
 # 00 — Overview of the target API (im / im-rc 15.1.0, imbl 7.0.2)
 
-Clean-room behavioural specification. Written by the spec agent from public docs.rs API pages,
+Clean-room behavioural specification. Written by the spec author from public docs.rs API pages,
 crate READMEs/CHANGELOGs, RustSec advisories, crates.io metadata and black-box experiments.
 No implementation source of the targets was read. Sources: `SOURCES.md`.
 
@@ -8,8 +8,8 @@ Conventions used in every file:
 - "im" means both `im` 15.1.0 and `im-rc` 15.1.0 (they have the same API apart from the pointer
   kind and a few feature-gated items listed below). "imbl" means `imbl` 7.0.2.
 - `[both]` = present in im 15.1 and imbl 7; `[im]` = im/im-rc only; `[imbl]` = imbl only.
-- "Observed:" lines are outputs of programs the spec agent ran (Rust 1.100 stable, aarch64
-  macOS). Example programs live only in the spec agent's private lab and are named in SOURCES.md.
+- "Observed:" lines are outputs of programs the spec author ran (Rust 1.100 stable, aarch64
+  macOS). Example programs live only in the spec author's private lab and are named in SOURCES.md.
 - Complexity strings are quoted as the target documents them (`O(1)*` = amortised O(1)).
 
 ## 1. Crates, versions, licences, MSRV
