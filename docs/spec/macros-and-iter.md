@@ -67,5 +67,5 @@ Observed: `unfold(1, |s| if s > 20 { None } else { Some((s, s*2)) })` → `[1, 2
 
 Contract (from the docs' examples, which assert `len() >= 10 && len() < 100` for `10..100`,
 including for maps/sets): generated collections have a length within `size` (lower bound
-inclusive, upper exclusive). Not verified black-box by the spec agent. The 14.3 changelog says older per-module locations (e.g. `im::vector::proptest`) were
+inclusive, upper exclusive). Not verified black-box by the spec author. The 14.3 changelog says older per-module locations (e.g. `im::vector::proptest`) were
 deprecated in favour of `im::proptest`; they do not appear on docs.rs for 15.1.

@@ -1,7 +1,7 @@
 # 4. Safety and the known bug classes
 
 Each advisory against the target family becomes a negative test in `tests/advisories/`.
-The trigger patterns are described in `docs/spec/advisories.md` (written by the spec agent from
+The trigger patterns are described in `docs/spec/advisories.md` (written by the spec author from
 the advisory texts); the tests are written from that description, not from any source.
 
 | Advisory | Bug class | Our test |

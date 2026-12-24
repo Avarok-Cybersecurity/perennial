@@ -64,7 +64,7 @@ Collection summary table (crate docs):
 - O(m log n), m = size of other: `relative_complement`; OrdSet `is_subset` O(n log m).
 - Not stated: OrdMap `split`, `split_lookup`, `take`, `skip`, `range`, `get_prev/next`.
 
-## Claims made in the perennial REFRESH notes (not by the targets)
+## Claims made in the project's planning notes (not by the targets)
 
 None of the targets publishes benchmark numbers against rpds or imbl; the only quantitative
 claims are the ratios above. Speed claims for perennial must be measured, not inherited.

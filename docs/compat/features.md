@@ -4,7 +4,7 @@ Spec: `docs/spec/00-overview.md` §2–§4. Legend and `01:` labels: [../COMPAT.
 Rows here cover the proptest strategies, the Cargo features and the pool types; macros, modules,
 `shared_ptr` and the `Generic*` structs are in [crate.md](crate.md).
 
-## proptest strategies (feature `proptest`; length within `size`, lower inclusive, upper exclusive, per docs examples; not verified black-box by the spec agent)
+## proptest strategies (feature `proptest`; length within `size`, lower inclusive, upper exclusive, per docs examples; not verified black-box by the spec author)
 
 | item | im 15.1 | imbl 7 | perennial | status | test |
 |---|---|---|---|---|---|

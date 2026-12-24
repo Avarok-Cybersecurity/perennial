@@ -1,6 +1,6 @@
-# SOURCES — everything the spec agent consulted
+# SOURCES — everything the spec author consulted
 
-Spec agent (dirty side) for perennial. All access dates: **2026-12-01**. No implementation
+Spec author (dirty side) for perennial. All access dates: **2026-12-01**. No implementation
 source file of im, im-rc, imbl, sized-chunks, bitmaps, rpds or archery was opened, and no
 docs.rs `/src/` view was fetched (the HTML-to-text converter used dropped every `/src/` link and
 none was followed). Cargo downloaded the crates into `~/.cargo/registry` to build the
@@ -66,7 +66,7 @@ Feature pages: `https://docs.rs/crate/im-rc/15.1.0/features`,
 - GitHub issue bodil/im-rs#207 (title and body via `gh api repos/bodil/im-rs/issues/207`): a user
   report with a 3-line reproduction and Miri output; used only for the trigger pattern.
 
-## Black-box experiments (spec agent's private lab, `/Users/nologik/avarok/perennial-speclab`)
+## Black-box experiments (spec author's private lab, `/Users/nologik/avarok/perennial-speclab`)
 
 Toolchains: stable rustc 1.100.0 (2026-11-09); nightly with Miri 0.1.0 (2026-08-23).
 Dependencies: `im-rc = "=15.1.0"`, `im = "=15.1.0"`, `imbl = "=7.0.2"` (each with `serde`),
