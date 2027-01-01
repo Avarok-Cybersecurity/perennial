@@ -19,8 +19,8 @@ Rust: 1.85 or newer (the `proptest` feature needs 1.88); no_std + alloc supporte
 Rename the dependency; no source change.
 
     [dependencies]
-    im-rc = { package = "perennial-rc", version = "0.1" }   # was im-rc = "15.1"
-    im = { package = "perennial", version = "0.1" }         # was im = "15.1"
+    im-rc = { package = "perennial-rc", version = "=0.1.0" }   # was im-rc = "15.1"
+    im = { package = "perennial", version = "=0.1.0" }         # was im = "15.1"
 
 Differences a caller can notice (docs/design/01-interface.md): `union` keeps self's values;
 HashMap/HashSet Hash and Ord do not depend on iteration order; `OrdMap::range(..).len()` is the

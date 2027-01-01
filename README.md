@@ -50,8 +50,7 @@ on iteration. Every number is in the tables below and the raw JSON lines.
 
 ```toml
 [dependencies]
-perennial = "0.1"      # Arc, like im
-# perennial-rc = "0.1" # Rc, like im-rc
+perennial = "=0.1.0" # Arc, like im; perennial-rc is the same with Rc, like im-rc
 ```
 
 ```rust
@@ -80,10 +79,10 @@ One line in Cargo.toml; no source change:
 ```diff
  [dependencies]
 - im-rc = "15.1"
-+ im-rc = { package = "perennial-rc", version = "0.1" }
++ im-rc = { package = "perennial-rc", version = "=0.1.0" }
 ```
 
-For im: `im = { package = "perennial", version = "0.1" }`. Every public item of im-rc 15.1 maps to a row in
+The pin is exact, so no later version reaches you before you choose it. For im: `im = { package = "perennial", version = "=0.1.0" }`. Every public item of im-rc 15.1 maps to a row in
 [docs/COMPAT.md](docs/COMPAT.md). The deliberate differences, each with its own test, are in
 [docs/design/01-interface.md](docs/design/01-interface.md); the ones a caller can notice:
 
@@ -95,6 +94,7 @@ For im: `im = { package = "perennial", version = "0.1" }`. Every public item of 
 | `Vector::sort` | unstable | stable |
 | `Vector::skip`/`truncate` past the end | panic | empty / no-op, as `Vec` |
 | type parameters | covariant (imbl) | invariant |
+| [dependencies](docs/DEPENDENCIES.md), all levels | 6 | 0; `perennial-rc`: 1, which is perennial |
 | pools (`pool` feature) | pooled allocation | accepted for compatibility; allocation is unchanged |
 
 imbl users: the same `Generic*` types, `shared_ptr::{RcK, ArcK}` and the imbl additions (`get_key_value_mut`,
@@ -227,7 +227,7 @@ than imbl on insert, lookup and remove. The numbers are in [Benchmarks](#benchma
 **Can I use it in a commercial or closed-source project?** Yes, because perennial is licensed MIT OR Apache-2.0 at
 your option. It depends on no copyleft crate, so nothing in its dependency tree places obligations on your own code.
 
-**How do I migrate from im?** Change `im = "15.1"` to `im = { package = "perennial", version = "0.1" }` in Cargo.toml.
+**How do I migrate from im?** Change `im = "15.1"` to `im = { package = "perennial", version = "=0.1.0" }` in Cargo.toml.
 For im-rc, rename it to `perennial-rc` the same way; no `use` line or call site in your code has to change.
 
 **Does it fix the im and sized-chunks advisories?** It shares no code with im, im-rc or sized-chunks, so their unsound

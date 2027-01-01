@@ -14,4 +14,9 @@ All notable changes to this project are documented here. The format follows
 - Differential tests against im-rc, im, imbl and std; panic-safety and advisory regression
   tests; cargo's test suite run with perennial-rc in place of im-rc.
 
+### Documentation
+
+- Every shown install line pins the exact version, and [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md) counts the
+  dependencies on all levels beside those of im. CI checks the pins.
+
 [Unreleased]: https://github.com/Avarok-Cybersecurity/perennial/commits/main

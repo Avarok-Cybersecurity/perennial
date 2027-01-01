@@ -15,10 +15,10 @@ sized-chunks, bitmaps, rpds or archery was read by anyone who writes code here.
 A user of im-rc migrates with one Cargo.toml line and no source change:
 
 ```toml
-im-rc = { package = "perennial-rc", version = "0.1" }
+im-rc = { package = "perennial-rc", version = "=0.1.0" }
 ```
 
-A user of im does the same with `im = { package = "perennial", version = "0.1" }`.
+A user of im does the same with `im = { package = "perennial", version = "=0.1.0" }`.
 
 ## Pointer kinds
 
