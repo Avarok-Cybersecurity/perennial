@@ -61,10 +61,10 @@ Rename the dependency in Cargo.toml. No source change is needed:
 ```diff
  [dependencies]
 - im-rc = "15.1"
-+ im-rc = { package = "perennial-rc", version = "0.1" }
++ im-rc = { package = "perennial-rc", version = "=0.1.0" }
 ```
 
-For im, the line is `im = { package = "perennial", version = "0.1" }`. Every public item of im,
+For im, the line is `im = { package = "perennial", version = "=0.1.0" }`. Every public item of im,
 im-rc 15.1.0 and imbl 7.0.2 has a row in [the compatibility table](https://perennial.avarok.net/docs/compat/):
 582 rows, of which 455 behave the same, 10 take imbl's shape, 23 are imbl additions, 13 are not
 provided and 81 differ deliberately. The differences a caller is most likely to notice:

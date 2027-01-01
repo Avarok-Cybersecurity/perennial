@@ -9,9 +9,9 @@ specified in `docs/spec/` (clean room); `docs/COMPAT.md` maps every public item 
 
 | Target | perennial crate | Pointer | Migration |
 |---|---|---|---|
-| im-rc 15.1.0 | `perennial-rc` | `Rc` | `im-rc = { package = "perennial-rc", version = "0.1" }` |
-| im 15.1.0 | `perennial` | `Arc` | `im = { package = "perennial", version = "0.1" }` |
-| imbl 7.0.2 | `perennial` | generic | `imbl = { package = "perennial", version = "0.1" }`, for code using the shared API |
+| im-rc 15.1.0 | `perennial-rc` | `Rc` | `im-rc = { package = "perennial-rc", version = "=0.1.0" }` |
+| im 15.1.0 | `perennial` | `Arc` | `im = { package = "perennial", version = "=0.1.0" }` |
+| imbl 7.0.2 | `perennial` | generic | `imbl = { package = "perennial", version = "=0.1.0" }`, for code using the shared API |
 
 Both crates expose the same paths: the five collections at the root, the modules `hashmap`,
 `hashset`, `ordmap`, `ordset`, `vector`, `iter`, `shared_ptr`, the macros `hashmap!`,

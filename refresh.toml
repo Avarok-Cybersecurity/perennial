@@ -20,7 +20,7 @@ migration = [
   "# Cargo.toml: migrating is one line",
   " [dependencies]",
   "- im-rc = \"15.1\"",
-  "+ im-rc = { package = \"perennial-rc\", version = \"0.1\" }",
+  "+ im-rc = { package = \"perennial-rc\", version = \"=0.1.0\" }",
 ]
 
 [[stats]]

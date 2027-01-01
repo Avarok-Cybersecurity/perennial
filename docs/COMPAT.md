@@ -40,9 +40,9 @@ API rows and
 
 | target | perennial crate | pointer | Cargo.toml line |
 |---|---|---|---|
-| im-rc 15.1.0 | `perennial-rc` | `Rc` | `im-rc = { package = "perennial-rc", version = "0.1" }` |
-| im 15.1.0 | `perennial` | `Arc` | `im = { package = "perennial", version = "0.1" }` |
-| imbl 7.0.2 | `perennial` | generic | `imbl = { package = "perennial", version = "0.1" }`, for code using the shared API |
+| im-rc 15.1.0 | `perennial-rc` | `Rc` | `im-rc = { package = "perennial-rc", version = "=0.1.0" }` |
+| im 15.1.0 | `perennial` | `Arc` | `im = { package = "perennial", version = "=0.1.0" }` |
+| imbl 7.0.2 | `perennial` | generic | `imbl = { package = "perennial", version = "=0.1.0" }`, for code using the shared API |
 
 ## Deliberate differences (one line each; the decision and its reason are in 01-interface.md)
 
