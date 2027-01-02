@@ -1,0 +1,55 @@
+[package]
+name = "perennial-fuzz"
+version = "0.0.0"
+edition = "2021"
+publish = false
+license = "MIT OR Apache-2.0"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+perennial = { path = "../crates/perennial", features = ["debug", "serde"] }
+arbitrary = { version = "1", features = ["derive"] }
+libfuzzer-sys = "=0.4.13"
+serde = "1"
+serde_json = "1"
+
+# Not a member of the parent workspace: nothing here reaches a user's lock file.
+[workspace]
+members = ["."]
+
+[[bin]]
+name = "hash_map"
+path = "fuzz_targets/hash_map.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ord_map"
+path = "fuzz_targets/ord_map.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "sets"
+path = "fuzz_targets/sets.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "vector"
+path = "fuzz_targets/vector.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "saved"
+path = "fuzz_targets/saved.rs"
+test = false
+doc = false
+bench = false
