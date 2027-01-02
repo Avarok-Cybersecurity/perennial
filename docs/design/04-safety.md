@@ -22,5 +22,13 @@ the advisory texts); the tests are written from that description, not from any s
 
 ## Fuzzing
 
-`cargo fuzz` targets drive a random sequence of operations against a std model for each
-collection, with and without panicking element types. CI runs each for a fixed time on every PR.
+The targets in `fuzz/` run for two minutes each on every pull request and push and for half an hour each every week
+(`.github/workflows/fuzz.yml`), with overflow checks:
+
+- `hash_map`, `ord_map`, `sets`, `vector`: any sequence of calls on several collections and their copies, against the
+  standard library's collections, compared after every call. `hash_map` uses a hasher that crowds or spreads the keys;
+  `vector` also runs the crate's own check of the tree.
+- `saved`: any JSON read as each collection (feature `serde`), against the standard library's collections.
+
+Not covered: element types that panic (`tests/advisories_*.rs`), `perennial-rc` (the same code with `Rc`), the `pool` and
+`rayon` features, and what several threads do at once.
